@@ -1,0 +1,9 @@
+# Runtime limits for initial deployment; not a spending cap.
+runConfig:
+  minInstances: 0
+  maxInstances: 2
+  concurrency: 40
+  cpu: 1
+  memoryMiB: 512
+# Configure APP_ORIGIN, NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY
+# and ALLOW_INDEXING in the Firebase console. Never commit service-role keys.

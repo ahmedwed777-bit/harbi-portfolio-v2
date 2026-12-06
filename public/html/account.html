@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<script src="/javascript/phase2-api.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="مساحة عملاء HARBI لمتابعة طلبات المشاريع وإدارة الحساب.">
+  <meta name="theme-color" content="#f6f8fc">
+  <title>مساحة العميل | حربي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/account.css">
+  <script src="../javascript/main.js" defer></script>
+  <script src="../javascript/language.js" defer></script>
+  <script src="../javascript/account.js" defer></script>
+<link rel="stylesheet" href="/css/phase2.css">
+<script src="/javascript/analytics.js" defer></script>
+</head>
+<body class="account-page" data-page-title="account">
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="index.html#home" class="logo" aria-label="HARBI"><span class="logo-word">HARBI<span class="logo-period">.</span></span></a>
+      <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي" data-i18n-aria-label="mainNavigation">
+        <a href="index.html#home" class="nav-link" data-i18n="home">الرئيسية</a>
+        <a href="index.html#about" class="nav-link" data-i18n="about">من أنا</a>
+        <a href="index.html#skills" class="nav-link" data-i18n="skills">مهاراتي</a>
+        <a href="index.html#services" class="nav-link" data-i18n="services">خدماتنا</a>
+        <a href="projects.html" class="nav-link" data-i18n="projects">مشاريعي</a>
+        <a href="cv.html" class="nav-link" data-i18n="resume">السيرة الذاتية</a>
+        <a href="contact.html" class="nav-link" data-i18n="contact">تواصل معي</a>
+        <a href="account.html" class="nav-link active" aria-current="page" data-i18n="clientAccount">حساب العميل</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="تغيير الثيم" title="تغيير الثيم">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2 M12 20v2 M4.93 4.93l1.42 1.42 M17.65 17.65l1.42 1.42 M2 12h2 M20 12h2 M4.93 19.07l1.42-1.42 M17.65 6.35l1.42-1.42"></path></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 A8.5 8.5 0 1 0 20.5 14.5Z"></path></svg>
+        </button>
+        <button class="language-toggle" id="languageToggle" type="button" aria-label="تغيير اللغة" data-i18n-aria-label="languageToggleLabel"><span id="languageLabel">English</span></button>
+        <a href="contact.html" class="nav-cta"><span data-i18n="talk">لنتحدث</span><span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="account-main">
+    <div class="container account-layout">
+      <section class="account-story" aria-labelledby="accountStoryTitle">
+        <div class="account-orbit account-orbit-one"></div>
+        <div class="account-orbit account-orbit-two"></div>
+        <span class="account-kicker"><i></i> HARBI / CLIENT SPACE</span>
+        <div class="account-mark" aria-hidden="true"><span>H</span><i>+</i></div>
+        <h2 id="accountStoryTitle" data-i18n="accountBenefitsTitle">من مساحة العميل</h2>
+        <p class="account-story-lead" data-i18n="accountIntro">سجّل دخولك لمتابعة طلباتك وتحديثاتها من حسابك.</p>
+        <ul class="account-benefits">
+          <li><span class="benefit-check" aria-hidden="true">✓</span><span data-i18n="accountBenefitOne">متابعة حالة طلبات المشاريع</span></li>
+          <li><span class="benefit-check" aria-hidden="true">✓</span><span data-i18n="accountBenefitTwo">الرجوع إلى تفاصيل التواصل</span></li>
+          <li><span class="benefit-check" aria-hidden="true">✓</span><span data-i18n="accountBenefitThree">إدارة معلومات حسابك</span></li>
+        </ul>
+        <div class="account-preview-card" aria-hidden="true">
+          <span class="preview-card-kicker">CLIENT DASHBOARD <i></i></span>
+          <div class="preview-card-line"><b></b><span></span><small></small></div>
+          <div class="preview-card-line"><b></b><span></span><small></small></div>
+          <div class="preview-card-line"><b></b><span></span><small></small></div>
+          <div class="preview-card-progress"><i></i></div>
+        </div>
+        <small class="account-preview-label" data-i18n="accountDemo">حساب العميل · مصادقة آمنة</small>
+      </section>
+
+      <section class="account-card" aria-labelledby="accountHeading">
+        <div class="account-card-heading">
+          <span class="account-lock" aria-hidden="true">⌑</span>
+          <span class="section-kicker">CLIENT ACCESS / 01</span>
+          <h1 id="accountHeading">مساحة عملك تبدأ هنا</h1>
+          <p data-auth-description>سجّل دخولك لمتابعة طلباتك وتحديثاتها من حسابك.</p>
+        </div>
+        <div class="account-tabs" role="tablist" aria-label="نوع الدخول" data-i18n-aria-label="accountAuthType">
+          <button type="button" role="tab" id="loginTab" aria-controls="accountForm" aria-selected="true" class="is-active" data-auth-mode="login" data-i18n="accountLoginTab">تسجيل الدخول</button>
+          <button type="button" role="tab" id="registerTab" aria-controls="accountForm" aria-selected="false" data-auth-mode="register" data-i18n="accountCreateTab">إنشاء حساب</button>
+        </div>
+        <form id="accountForm" class="account-form" role="tabpanel" aria-labelledby="loginTab" tabindex="0" novalidate>
+          <label class="account-field" data-auth-name-row hidden>
+            <span data-i18n="accountName">الاسم الكامل</span>
+            <input name="name" type="text" autocomplete="name" maxlength="100" data-i18n-placeholder="accountName">
+          </label>
+          <label class="account-field">
+            <span data-i18n="accountEmail">البريد الإلكتروني</span>
+            <input name="email" type="email" autocomplete="email" required placeholder="name@example.com">
+          </label>
+          <label class="account-field" data-auth-password-row>
+            <span data-i18n="accountPassword">كلمة المرور</span>
+            <span class="account-password-wrap"><input name="password" type="password" autocomplete="current-password" minlength="8" required><button type="button" class="password-toggle" data-password-toggle aria-label="إظهار كلمة المرور" aria-pressed="false">◉</button></span>
+          </label>
+          <label class="account-field" data-auth-confirm-row hidden>
+            <span data-i18n="accountConfirmPassword">تأكيد كلمة المرور</span>
+            <span class="account-password-wrap"><input name="confirmPassword" type="password" autocomplete="new-password" minlength="8"><button type="button" class="password-toggle" data-password-toggle aria-label="إظهار كلمة المرور" aria-pressed="false">◉</button></span>
+          </label>
+          <div class="account-form-tools">
+            <button type="button" class="text-link" data-auth-forgot data-i18n="accountForgotPassword">نسيت كلمة المرور؟</button>
+            <button type="button" class="text-link" data-auth-back hidden data-i18n="accountBackLogin">العودة إلى تسجيل الدخول</button>
+          </div>
+          <div class="account-feedback" data-auth-feedback role="status" aria-live="polite" hidden></div>
+          <button class="btn btn-primary account-submit" type="submit"><span data-auth-submit-label data-i18n="accountSubmitLogin">تسجيل الدخول</span><span aria-hidden="true">↗</span></button>
+        </form>
+        <div class="account-preview-notice"><span aria-hidden="true">ⓘ</span><p data-i18n="accountPreviewNotice">تتم المصادقة عبر خدمة الحسابات الآمنة عند إعدادها. لا تحفظ كلمة المرور في المتصفح.</p></div>
+        <p class="account-admin-hint"><a href="contact.html" data-i18n="talk">لنتحدث</a><span>·</span><a href="index.html#home" data-i18n="home">الرئيسية</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer account-footer"><div class="container footer-content">
+    <a href="index.html#home" class="logo"><span class="logo-word">HARBI<span class="logo-period">.</span></span></a>
+    <p data-i18n="footerText">صُنع بشغف بالبرمجة والتقنية.</p>
+    <nav class="footer-socials" aria-label="روابط التواصل الاجتماعي" data-i18n-aria-label="socialLinksLabel">
+      <a class="social-link" href="https://linkedin.com/in/eng-harbi-mohammed-farhan-mahdi-b9b389411" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM4.5 10h4v10h-4zm6.5 0h3.8v1.4c.6-1 1.7-1.7 3.3-1.7 3.4 0 4.4 2.1 4.4 5.2V20h-4v-4.5c0-1.1 0-2.4-1.5-2.4s-1.8 1.1-1.8 2.3V20H11Z"/></svg></a>
+      <a class="social-link" href="https://wa.me/967771262174" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.2 7.1L4 20l1.2-3.8a8.2 8.2 0 1 1 15-4.5Z"/><path d="M9 8.2c.2-.5.4-.6.7-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.3.1.5-.1.7l-.5.6c-.2.2-.2.4-.1.6.4.7 1 1.4 1.8 2 .7.5 1.3.7 1.6.8.3.1.5 0 .6-.2l.7-.8c.2-.2.4-.3.7-.2l1.5.7c.3.1.4.3.4.5 0 .3-.2.9-.6 1.3-.4.4-1.1.6-1.8.5-.8-.1-1.8-.5-3-1.2-1.5-.9-2.5-2.2-3.1-3.1-.6-.9-.8-1.7-.8-2.3s.3-1 .5-1.3Z"/></svg></a>
+      <a class="social-link" href="mailto:harbimahdi65@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a>
+      <a class="social-link" href="https://www.facebook.com/share/1D7YrU95tU/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v1.9H7v3.1h2.9v8Z"/></svg></a>
+      <a class="social-link" href="https://www.instagram.com/har_77k/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="social-dot" cx="17.6" cy="6.7" r=".8"/></svg></a>
+      <a class="social-link" href="https://github.com/HarbiMohammedMahdi" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.2.8-.6v-2.1c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1.7 2.5 3.3 1.8.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3 1.1a10.4 10.4 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.6 1.5.2 2.6.1 2.9.7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.3.8 1 .8 2v3c0 .4.2.7.8.6A11.1 11.1 0 0 0 12 .9Z"/></svg></a>
+    </nav>
+    <span class="copyright">© <span id="currentYear">2026</span> <span data-i18n="footerCopyright">جميع الحقوق محفوظة</span></span>
+  </div></footer>
+</body>
+</html>

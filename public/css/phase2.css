@@ -1,0 +1,11 @@
+/* Preserve original palette and typography; refine hierarchy and interaction states. */
+:where(.project-card,.service-card,.review-card,.wizard-card,.account-card){box-shadow:none!important;border-radius:12px!important;transition:border-color .18s ease,transform .18s ease}
+:where(.project-card,.service-card):hover{transform:translateY(-2px)}
+:where(.project-summary,.service-card-body p,.review-card p){line-height:1.8;overflow-wrap:anywhere}
+:where(button,a,input,textarea,select):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+:where(button):disabled{opacity:.55;cursor:wait;transform:none!important}
+[data-live-note],.harbi-content-status{font-size:.88rem;line-height:1.6;padding:10px 14px;border:1px solid currentColor;border-radius:6px;margin-block:10px}
+.analytics-preference{text-align:center;padding:12px}.analytics-preference button{font:inherit;font-size:.8rem;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px;padding:6px 12px;cursor:pointer}
+.contact-channels{flex-wrap:wrap;gap:10px}.contact-channels button{font:inherit}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.account-activity{display:grid;gap:10px;margin-block:16px}.account-activity details{border:1px solid currentColor;border-radius:7px;padding:10px}.account-activity summary{cursor:pointer;font-weight:600}.account-activity ul{padding-inline-start:20px;overflow-wrap:anywhere}

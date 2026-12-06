@@ -1,0 +1,5 @@
+// Non-mutating smoke test against a running local/staging site.
+const assert=require('node:assert/strict');
+const base=new URL(process.env.SMOKE_ORIGIN||'http://localhost:3000');
+async function check(path,allowed){const r=await fetch(new URL(path,base),{redirect:'manual',signal:AbortSignal.timeout(15000)});assert.ok(allowed.includes(r.status),`${path}: unexpected ${r.status}`);console.log(`${path}: ${r.status}`);return r;}
+(async()=>{await check('/',[200,307,308]);for(const page of ['index','projects','services','cv','contact','account']){const r=await check(`/html/${page}.html`,[200]);assert.equal(r.headers.get('x-content-type-options'),'nosniff');}await check('/robots.txt',[200]);await check('/sitemap.xml',[200]);await check('/admin/dashboard',[302,303,307,308,401,403,503]);await check('/api/admin/summary',[401,403,503]);const r=await check('/api/health',[200,503]);if(r.status!==200)throw Error('Database readiness failed; public checks alone do not certify release');})().catch(e=>{console.error(e.message);process.exitCode=1;});

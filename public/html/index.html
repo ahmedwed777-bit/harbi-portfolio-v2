@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<script src="/javascript/phase2-api.js" defer></script>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+            content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+            content="Personal portfolio of an IT student and web developer passionate about building digital experiences.">
+
+    <meta name="theme-color" content="#f5f1e9">
+
+    <title>Harbi | Developer Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect"
+            href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+            rel="stylesheet">
+
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+
+       <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+    <script>
+    (() => {
+        const savedLanguage =
+            localStorage.getItem("portfolio-language");
+
+        const language = savedLanguage || "ar";
+
+        document.documentElement.lang = language;
+
+        document.documentElement.dir =
+            language === "ar" ? "rtl" : "ltr";
+    })();
+    </script>
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/projects.css?v=portfolio-2">
+    <link rel="stylesheet" href="../css/assistant.css?v=puter-assistant-1">
+    <link rel="stylesheet" href="../css/services.css?v=services-1">
+
+    <!-- Main JavaScript -->
+    <script src="../javascript/main.js" defer></script>
+<link rel="stylesheet" href="/css/phase2.css">
+<script src="/javascript/analytics.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="site-header" id="siteHeader">
+
+        <div class="container nav-container">
+
+            <a href="#home" class="logo" aria-label="Harbi — Home">
+                <svg class="brand-mark" viewBox="0 0 52 52" role="img" aria-label="Harbi code mark">
+                    <path class="brand-frame" d="M8 7h36v38H8z" />
+                    <path class="brand-symbol" d="m21 19-7 7 7 7M31 19l7 7-7 7M29 15l-6 22" />
+                    <circle class="brand-dot" cx="40" cy="39" r="3" />
+                </svg>
+                <span class="logo-word">HARBI<span class="logo-period">.</span></span>
+            </a>
+
+    <nav class="main-nav" id="mainNav">
+
+    <a href="#home" class="nav-link active"
+        data-i18n="home">الرئيسية</a>
+
+    <a href="#about" class="nav-link"
+        data-i18n="about">من أنا</a>
+
+    <a href="#skills" class="nav-link"
+        data-i18n="skills">مهاراتي</a>
+
+    <a href="#services" class="nav-link"
+        data-i18n="services">خدماتنا</a>
+
+    <a href="#projects" class="nav-link"
+        data-i18n="projects">مشاريعي</a>
+
+    <a href="#assistant" class="nav-link"
+        data-i18n="aiAssistant">مساعدي الذكي</a>
+
+    <a href="./cv.html" class="nav-link"
+        data-i18n="resume">السيرة الذاتية</a>
+
+    <a href="./contact.html" class="nav-link"
+        data-i18n="contact">تواصل معي</a>
+    <a href="./account.html" class="nav-link" data-i18n="clientAccount">حساب العميل</a>
+
+    </nav>
+
+            <div class="nav-actions">
+
+                <!-- Theme Toggle -->
+                <button class="theme-toggle"
+                        id="themeToggle"
+                        aria-label="Switch to dark mode"
+                        title="Toggle theme">
+
+                    <svg class="sun-icon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2 M12 20v2 M4.93 4.93l1.42 1.42
+                                M17.65 17.65l1.42 1.42
+                                M2 12h2 M20 12h2
+                                M4.93 19.07l1.42-1.42
+                                M17.65 6.35l1.42-1.42"></path>
+                    </svg>
+
+                    <svg class="moon-icon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5
+                                A8.5 8.5 0 1 0 20.5 14.5Z"></path>
+                    </svg>
+
+                </button>
+
+            <button
+            class="language-toggle"
+            id="languageToggle"
+            type="button"
+            aria-label="Switch language"
+            data-i18n-aria-label="languageToggleLabel">
+
+            <span id="languageLabel">English</span>
+
+            </button>
+
+
+                <a href="./contact.html" class="nav-cta">
+                    <span data-i18n="talk">لنتحدث</span> <span aria-hidden="true">↗</span>
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Open navigation menu"
+                        aria-expanded="false"
+                        aria-controls="mainNav">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+     
+<main>
+
+    <!-- =================================
+         HERO SECTION
+    ================================== -->
+
+    <section class="hero-section" id="home">
+
+        <div class="container">
+
+            <div class="hero-grid">
+
+                <div class="hero-content">
+
+                    <div class="eyebrow">
+                        <span class="status-dot"></span>
+                        <span data-i18n="heroStatus">
+                            OPEN TO LEARNING & OPPORTUNITIES
+                        </span>
+                    </div>
+
+                    <p class="hero-intro"
+                       data-i18n="heroSubtitle">
+                        مهندس برمجيات | مطور ويب طموح
+                    </p>
+
+                    <h1 data-i18n="heroTitle">
+                        أحوّل الأفكار إلى واقع رقمي.
+                    </h1>
+
+                    <p class="hero-description"
+                       data-i18n="heroDescription">
+                        شغوف بالبرمجة وتطوير الويب، أتعلم باستمرار
+                        وأعمل على بناء حلول رقمية تجمع بين
+                        الإبداع والتقنية وتجربة المستخدم.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="./cv.html"
+                           class="btn btn-primary">
+
+                            <span data-i18n="readMore">
+                                اكتشف المزيد عني
+                            </span>
+
+                            <span aria-hidden="true">↗</span>
+
+                        </a>
+
+                        <a href="#projects"
+                           class="btn btn-outline">
+
+                            <span data-i18n="exploreProjects">
+                                استكشف مشاريعي
+                            </span>
+
+                            <span aria-hidden="true">↗</span>
+
+                        </a>
+
+                    </div>
+
+                    <div class="hero-meta">
+
+                        <div class="meta-item">
+
+                            <span class="meta-number"
+                                  data-i18n="metaField">
+                                IT
+                            </span>
+
+                            <span class="meta-label"
+                                  data-i18n="metaFieldLabel">
+                                مجال الدراسة
+                            </span>
+
+                        </div>
+
+                        <div class="meta-divider"></div>
+
+                        <div class="meta-item">
+
+                            <span class="meta-number"
+                                  data-i18n="metaFocus">
+                                Web
+                            </span>
+
+                            <span class="meta-label"
+                                  data-i18n="metaFocusLabel">
+                                مجال التركيز
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Hero Visual -->
+
+                <div class="hero-visual">
+
+                    <div class="visual-label">
+
+                        <span data-i18n="visualLabel">
+                            DEVELOPER PROFILE
+                        </span>
+
+                        <span>01 / PORTFOLIO</span>
+
+                    </div>
+
+                    <div class="image-frame">
+
+                        <img
+                            src="../assets/images/profile.jpg"
+                            alt="Developer profile portrait"
+                        >
+
+                        <div class="image-overlay"></div>
+
+                        <div class="image-caption">
+
+                            <div class="caption-icon">
+                                &lt;/&gt;
+                            </div>
+
+                            <div>
+
+                                <strong data-i18n="imageCaption">
+                                    Building the Future
+                                </strong>
+
+                                <small data-i18n="imageSubCaption">
+                                    One Line of Code at a Time
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Floating Code Card -->
+
+                    <div class="code-card">
+
+                        <div class="code-card-header">
+
+                            <span></span>
+                            <span></span>
+                            <span></span>
+
+                            <small>developer.js</small>
+
+                        </div>
+
+                        <div class="code-content">
+
+                            <p>
+                                <span>01</span>
+                                <b>const</b> passion =
+                                <em>"Coding"</em>;
+                            </p>
+
+                            <p>
+                                <span>02</span>
+                                <b>const</b> mindset =
+                                <em>"Learning"</em>;
+                            </p>
+
+                            <p>
+                                <span>03</span>
+                                <b>const</b> goal =
+                                <em>"Building"</em>;
+                            </p>
+
+                            <p>
+                                <span>04</span>
+                                <b>return</b> innovation;
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="visual-decoration"></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-bottom">
+
+                <span class="section-index">
+                    01 — INTRODUCTION
+                </span>
+
+                <a href="#about" class="scroll-link">
+
+                    <span data-i18n="scrollDown">
+                        اكتشف المزيد
+                    </span>
+
+                    <span aria-hidden="true">↓</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         PORTFOLIO AI ASSISTANT
+    ================================== -->
+
+    <section class="assistant-section" id="assistant" aria-labelledby="assistantTitle">
+        <div class="container assistant-layout">
+            <div class="assistant-intro">
+                <span class="assistant-kicker"><span class="assistant-sparkle" aria-hidden="true">✦</span><span data-i18n="assistantKicker">مساعد حربي الذكي</span></span>
+                <h2 id="assistantTitle" data-i18n="assistantTitle">اسألني عن مشاريعي أو فكرتك القادمة.</h2>
+                <p data-i18n="assistantDescription">مساعد تفاعلي يعرّفك على أعمالي ومهاراتي ويساعدك على صياغة فكرة مشروعك. سجّل الدخول بحساب Puter لبدء المحادثة.</p>
+                <ul class="assistant-highlights">
+                    <li><span aria-hidden="true">✓</span><span data-i18n="assistantFeatureOne">إجابات بالعربية والإنجليزية</span></li>
+                    <li><span aria-hidden="true">✓</span><span data-i18n="assistantFeatureTwo">معلومات عن المشاريع والخدمات</span></li>
+                    <li><span aria-hidden="true">✓</span><span data-i18n="assistantFeatureThree">محادثة مباشرة وآمنة عبر Puter</span></li>
+                </ul>
+            </div>
+
+            <div class="assistant-card">
+                <div class="assistant-card-head">
+                    <div class="assistant-avatar" aria-hidden="true"><span>H</span><i>✦</i></div>
+                    <div class="assistant-card-identity">
+                        <strong data-i18n="assistantKicker">مساعد حربي الذكي</strong>
+                        <span class="assistant-status"><i></i><span data-assistant-status data-i18n="assistantOnline">جاهز للمحادثة</span></span>
+                    </div>
+                    <span class="assistant-powered">PUTER</span>
+                </div>
+
+                <div class="assistant-auth-row">
+                    <span data-i18n="assistantSignInRequired">يتطلب استخدام المساعد تسجيل الدخول إلى Puter.</span>
+                    <button class="assistant-auth-button" type="button" data-assistant-auth>
+                        <span data-i18n="assistantSignIn">تسجيل الدخول عبر Puter</span><span aria-hidden="true">↗</span>
+                    </button>
+                </div>
+
+                <div class="assistant-messages" data-assistant-messages role="log" aria-live="polite" aria-relevant="additions text" aria-label="محادثة المساعد">
+                    <div class="assistant-message assistant-message-ai"><span class="assistant-message-label">HARBI AI</span><p data-i18n="assistantWelcome">مرحباً! اسألني عن مشاريع حربي أو مهاراته أو أخبرني عن فكرة تعمل عليها.</p></div>
+                </div>
+
+                <div class="assistant-suggestions" aria-label="أسئلة مقترحة">
+                    <button type="button" data-assistant-prompt data-i18n="assistantPromptProjects">أخبرني عن المشاريع</button>
+                    <button type="button" data-assistant-prompt data-i18n="assistantPromptServices">ما الخدمات التي تقدمها؟</button>
+                    <button type="button" data-assistant-prompt data-i18n="assistantPromptIdea">أريد مناقشة فكرة</button>
+                </div>
+
+                <form class="assistant-composer" data-assistant-form>
+                    <label class="sr-only" for="assistantInput" data-i18n="assistantPlaceholder">اكتب سؤالك هنا...</label>
+                    <textarea id="assistantInput" name="message" rows="1" maxlength="1600" data-i18n-placeholder="assistantPlaceholder" placeholder="اكتب سؤالك هنا..." required></textarea>
+                    <button class="assistant-send" type="submit" data-i18n-aria-label="assistantSend" aria-label="إرسال الرسالة"><span aria-hidden="true">↑</span></button>
+                </form>
+                <p class="assistant-footnote" data-i18n="assistantFooterNote">تُدار المحادثة بواسطة Puter. يتطلب بدء الدردشة حساب Puter.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =================================
+         TECHNOLOGY STRIP
+    ================================== -->
+
+    <section id="skills" class="tech-strip">
+
+        <div class="container">
+
+            <div class="tech-heading">
+
+                <span data-i18n="techHeading">
+                    TECHNOLOGIES I WORK WITH
+                </span>
+
+                <span data-i18n="techSubHeading">
+                    LEARN · BUILD · IMPROVE
+                </span>
+
+            </div>
+
+            <div class="tech-list">
+
+    <div class="tech-item">
+        <i class="devicon-html5-plain colored"></i>
+        <span>HTML5</span>
+    </div>
+
+    <div class="tech-item">
+        <i class="devicon-css3-plain colored"></i>
+        <span>CSS3</span>
+    </div>
+
+    <div class="tech-item">
+        <i class="devicon-javascript-plain colored"></i>
+        <span>JavaScript</span>
+    </div>
+
+    <div class="tech-item">
+        <i class="devicon-php-plain colored"></i>
+        <span>PHP</span>
+    </div>
+
+    <div class="tech-item">
+        <i class="devicon-python-plain colored"></i>
+        <span>Python</span>
+    </div>
+
+    <div class="tech-item">
+        <i class="devicon-cplusplus-plain colored"></i>
+        <span>C++</span>
+    </div>
+
+    <div class="tech-item">
+        <i class="devicon-mysql-plain colored"></i>
+        <span>MySQL</span>
+    </div>
+ 
+   </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         ABOUT PREVIEW
+    ================================== -->
+
+    <section class="section-padding" id="about">
+
+        <div class="container">
+
+            <div class="about-grid">
+
+                <div class="section-heading">
+
+                    <span class="section-kicker"
+                          data-i18n="aboutKicker">
+                        02 — ABOUT ME
+                    </span>
+
+                    <h2 data-i18n="aboutTitle">
+                        التقنية ليست مجرد أكواد،
+                        بل طريقة لتحويل الأفكار
+                        إلى حلول.
+                    </h2>
+
+                </div>
+
+
+                <div class="about-text">
+
+                    <p data-i18n="aboutParagraph1">
+                        أنا طالب تقنية معلومات مهتم بعالم البرمجة
+                        وتطوير تطبيقات الويب. أستمتع بفهم كيفية
+                        عمل الأنظمة وتحويل الأفكار إلى تطبيقات
+                        عملية تخدم المستخدم.
+                    </p>
+
+                    <p data-i18n="aboutParagraph2">
+                        أعمل على تطوير مهاراتي في Frontend
+                        وBackend وقواعد البيانات، وأسعى إلى
+                        بناء أساس تقني قوي يساعدني على تنفيذ
+                        مشاريع حقيقية وتقديم حلول مفيدة.
+                    </p>
+
+                    <a href="./cv.html"
+                       class="text-link">
+
+                        <span data-i18n="readMore">
+                            اكتشف المزيد عني
+                        </span>
+
+                        <span aria-hidden="true">↗</span>
+
+                    </a>
+
+
+                </div>
+
+            </div>
+
+            
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         SERVICES CAROUSEL
+    ================================== -->
+
+    <section class="section-padding services-preview" id="services" aria-labelledby="servicesTitle">
+        <div class="container">
+            <div class="section-top">
+                <div>
+                    <span class="section-kicker" data-i18n="servicesKicker">03 — خدماتنا</span>
+                    <h2 id="servicesTitle" data-i18n="servicesTitle">حلول رقمية تناسب احتياجك</h2>
+                    <p class="section-description" data-i18n="servicesDescription">أساعدك على تحويل فكرتك إلى تجربة عملية، من تطوير المواقع والتطبيقات إلى التعلم التقني عبر الإنترنت.</p>
+                </div>
+                <span class="section-note" data-i18n="serviceDeliveryNote">DESIGN · DEVELOPMENT · LEARNING</span>
+            </div>
+
+            <div class="services-carousel" role="region" aria-label="خدماتنا" data-i18n-aria-label="services">
+                <div class="services-arrows" aria-hidden="false">
+                    <button type="button" data-services-prev aria-label="الخدمة السابقة">‹</button>
+                    <button type="button" data-services-next aria-label="الخدمة التالية">›</button>
+                </div>
+                <div class="services-track" data-services-track tabindex="0" aria-label="معرض الخدمات" data-i18n-aria-label="services">
+                    <!-- Cards are rendered from the editable services catalog. -->
+                </div>
+            </div>
+            <div class="services-carousel-footer">
+                <p class="project-local-note" data-i18n="servicesDragHint">اسحب البطاقات أو استخدم الأسهم لاستعراض الخدمات.</p>
+                <span class="services-carousel-status" data-services-status aria-live="polite">01 / 03</span>
+                <a href="./services.html" class="btn btn-outline services-all-link">
+                    <span data-services-all-label data-i18n="servicesViewAll">عرض كل الخدمات</span>
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =================================
+         FEATURED PROJECTS
+    ================================== -->
+
+    <section class="section-padding projects-preview"
+             id="projects">
+
+        <div class="container">
+
+            <div class="section-top">
+
+                <div>
+
+                    <span class="section-kicker"
+                          data-i18n="projectsKicker">
+                        03 — SELECTED WORK
+                    </span>
+
+                    <h2 data-i18n="projectsTitle">
+                        أفكار تتحول إلى
+                        <span>مشاريع.</span>
+                    </h2>
+
+                </div>
+
+                <span class="section-note"
+                      data-i18n="projectsNote">
+                    MY DEVELOPMENT JOURNEY
+                </span>
+
+            </div>
+
+
+            <div class="projects-carousel" role="region" aria-label="مشاريعي" data-i18n-aria-label="projectsPageTitle">
+                <button class="carousel-arrow carousel-previous" type="button" data-carousel-previous aria-label="المشروع السابق" data-i18n-aria-label="previousProject">‹</button>
+                <div class="projects-carousel-track" data-project-carousel tabindex="0" aria-label="معرض المشاريع" data-i18n-aria-label="projectsPageTitle">
+                    <!-- Cards are rendered from the project catalog in javascript/projects.js. -->
+                </div>
+                <button class="carousel-arrow carousel-next" type="button" data-carousel-next aria-label="المشروع التالي" data-i18n-aria-label="nextProject">›</button>
+            </div>
+            <div class="projects-carousel-footer">
+                <p class="project-local-note" data-i18n="localInteractionsNote">سجّل الدخول للتفاعل مع المشاريع. تُراجع التعليقات قبل نشرها.</p>
+                <span class="projects-carousel-status" data-carousel-status aria-live="polite">01 / 02</span>
+                <a href="./projects.html" class="btn btn-outline projects-all-link">
+                    <span data-i18n="viewAllProjects">باقي مشاريعي</span>
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="section-padding reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-top">
+          <div><span class="section-kicker" data-i18n="reviewsKicker">05 — آراء الزوار</span><h2 data-i18n="reviewsTitle">ماذا يقول الناس عن أعمالي؟</h2></div>
+          <span class="section-note" data-i18n="reviewsAverageLabel">متوسط التقييم</span>
+        </div>
+        <div class="reviews-layout">
+          <div class="reviews-summary"><strong data-review-average>—</strong><span class="review-stars" aria-hidden="true">★★★★★</span><span data-review-count>0 تقييم</span></div>
+          <div class="reviews-content">
+            <div class="reviews-list" data-review-list aria-live="polite"></div>
+            <form class="review-form" data-review-form>
+              <h3 data-i18n="reviewFormTitle">شارك رأيك</h3>
+              <label><span data-i18n="reviewNameLabel">الاسم</span><input name="name" required maxlength="60" autocomplete="name" data-i18n-placeholder="reviewNamePlaceholder" placeholder="اسمك"></label>
+              <fieldset class="rating-field"><legend data-i18n="reviewRatingLabel">تقييمك</legend><div class="rating-picker" data-rating-picker role="group" aria-label="اختر التقييم" data-i18n-aria-label="reviewRatingLabel"></div></fieldset>
+              <label><span data-i18n="reviewCommentLabel">تعليقك</span><textarea name="comment" required maxlength="500" rows="4" data-i18n-placeholder="reviewCommentPlaceholder" placeholder="اكتب رأيك عن تجربة الموقع أو الأعمال..."></textarea></label>
+              <button class="btn btn-primary" type="submit" data-i18n="reviewSubmit">إرسال التقييم</button>
+              <p class="project-local-note" data-i18n="reviewLocalNote">سجّل الدخول لإرسال تقييمك للمراجعة.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =================================
+         CONTACT CALL TO ACTION
+    ================================== -->
+
+    <section class="section-padding contact-preview"
+             id="contact">
+
+        <div class="container">
+
+            <div class="contact-inner">
+
+                <span class="section-kicker"
+                      data-i18n="contactKicker">
+                    04 — GET IN TOUCH
+                </span>
+
+                <h2 data-i18n="contactTitle">
+                    لديك فكرة أو مشروع؟
+                    <span>دعنا نتحدث.</span>
+                </h2>
+
+                <a href="./contact.html"
+                   class="btn btn-primary">
+
+                    <span data-i18n="contactButton">
+                        تواصل معي
+                    </span>
+
+                    <span aria-hidden="true">↗</span>
+
+                </a>
+
+            </div>
+
+        </div>
+        
+
+    </section>
+
+</main>
+
+
+<!-- =================================
+     FOOTER
+================================== -->
+
+<footer class="site-footer">
+
+    <div class="container">
+
+        <div class="footer-content">
+
+            <a href="#home" class="logo" aria-label="Harbi — Home">
+                <svg class="brand-mark" viewBox="0 0 52 52" aria-hidden="true">
+                    <path class="brand-frame" d="M8 7h36v38H8z" />
+                    <path class="brand-symbol" d="m21 19-7 7 7 7M31 19l7 7-7 7M29 15l-6 22" />
+                    <circle class="brand-dot" cx="40" cy="39" r="3" />
+                </svg>
+                <span class="logo-word">HARBI<span class="logo-period">.</span></span>
+            </a>
+
+            <p data-i18n="footerText">
+                صُنع بشغف بالبرمجة والتقنية.
+            </p>
+
+            <nav class="footer-socials" aria-label="روابط التواصل الاجتماعي" data-i18n-aria-label="socialLinksLabel">
+                <a class="social-link" href="https://linkedin.com/in/eng-harbi-mohammed-farhan-mahdi-b9b389411" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM4.5 10h4v10h-4zm6.5 0h3.8v1.4c.6-1 1.7-1.7 3.3-1.7 3.4 0 4.4 2.1 4.4 5.2V20h-4v-4.5c0-1.1 0-2.4-1.5-2.4s-1.8 1.1-1.8 2.3V20H11Z"/></svg>
+                </a>
+                <a class="social-link" href="https://wa.me/967771262174" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.2 7.1L4 20l1.2-3.8a8.2 8.2 0 1 1 15-4.5Z"/><path d="M9 8.2c.2-.5.4-.6.7-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.3.1.5-.1.7l-.5.6c-.2.2-.2.4-.1.6.4.7 1 1.4 1.8 2 .7.5 1.3.7 1.6.8.3.1.5 0 .6-.2l.7-.8c.2-.2.4-.3.7-.2l1.5.7c.3.1.4.3.4.5 0 .3-.2.9-.6 1.3-.4.4-1.1.6-1.8.5-.8-.1-1.8-.5-3-1.2-1.5-.9-2.5-2.2-3.1-3.1-.6-.9-.8-1.7-.8-2.3s.3-1 .5-1.3Z"/></svg>
+                </a>
+                <a class="social-link" href="mailto:harbimahdi65@gmail.com" aria-label="Email" title="Email">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+                </a>
+                <a class="social-link" href="https://www.facebook.com/share/1D7YrU95tU/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v1.9H7v3.1h2.9v8Z"/></svg>
+                </a>
+                <a class="social-link" href="https://www.instagram.com/har_77k/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="social-dot" cx="17.6" cy="6.7" r=".8"/></svg>
+                </a>
+                <a class="social-link" href="https://github.com/HarbiMohammedMahdi" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.2.8-.6v-2.1c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1.7 2.5 3.3 1.8.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3 1.1a10.4 10.4 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.6 1.5.2 2.6.1 2.9.7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.3.8 1 .8 2v3c0 .4.2.7.8.6A11.1 11.1 0 0 0 12 .9Z"/></svg>
+                </a>
+            </nav>
+
+            <span class="copyright">
+                © <span id="currentYear">2026</span> <span data-i18n="footerCopyright">
+                    جميع الحقوق محفوظة
+                </span>
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+    
+    <script src="../javascript/language.js?v=portfolio-3" defer></script>
+    <script src="../javascript/projects.js?v=portfolio-4" defer></script>
+    <script src="../javascript/services.js?v=services-1" defer></script>
+    <script src="../javascript/reviews.js?v=admin-preview-1" defer></script>
+    <script src="https://js.puter.com/v2/" defer></script>
+    <script src="../javascript/portfolio-assistant.js?v=puter-assistant-1" defer></script>
+
+<script src="/javascript/live-content.js" defer></script>
+</body>
+</html>

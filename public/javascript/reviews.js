@@ -1,0 +1,19 @@
+(() => {
+  const form = document.querySelector("[data-review-form]");
+  if (!form) return;
+  let items=null, total=null, average=null;
+  const labels = {
+    ar:{ empty:"لا توجد تقييمات منشورة بعد. كن أول من يشارك رأيه.", count:n=>`${n} ${n===1?"تقييم":"تقييمات"}`, avg:"متوسط التقييم", stars:n=>`${n} من 5 نجوم`, rating:n=>n===0?"اختر عدد النجوم قبل الإرسال.":`اختر ${n} من 5 نجوم` },
+    en:{ empty:"No reviews have been published yet. Be the first to share your feedback.", count:n=>`${n} ${n===1?"review":"reviews"}`, avg:"Average rating", stars:n=>`${n} out of 5 stars`, rating:n=>n===0?"Choose a star rating before submitting.":`Rate ${n} out of 5 stars` }
+  };
+  let selected = 0, language = document.documentElement.lang === "en" ? "en" : "ar";
+  async function load(){try{const response=await harbiApi('/api/content/reviews?limit=100');total=response.total;average=response.average;items=response.data.map(r=>({name:r.display_name,comment:r.body,rating:r.rating,createdAt:r.created_at,status:'approved'}));}catch{items=null;total=null;average=null;}render();}
+  const picker = form.querySelector("[data-rating-picker]");
+  for (let i=1;i<=5;i++){ const b=document.createElement("button");b.type="button";b.textContent="★";b.dataset.rating=String(i);b.setAttribute("aria-pressed","false");picker.append(b);b.addEventListener("click",()=>{selected=i;drawPicker();}); }
+  function drawPicker(){[...picker.children].forEach(b=>{const active=Number(b.dataset.rating)<=selected;b.classList.toggle("is-selected",active);b.setAttribute("aria-pressed",String(Number(b.dataset.rating)===selected));b.setAttribute("aria-label",labels[language].rating(Number(b.dataset.rating)));});}
+  function render(){language=document.documentElement.lang==="en"?"en":"ar";const l=labels[language],list=document.querySelector("[data-review-list]"),published=(items||[]).filter(r=>r.status==="approved");list.replaceChildren();document.querySelector("[data-review-count]").textContent=total===null?"—":l.count(total);document.querySelector("[data-review-average]").textContent=average==null?"—":Number(average).toFixed(1);document.querySelector("[data-review-average]").setAttribute("aria-label",l.avg);
+    if(!published.length){const p=document.createElement("p");p.className="review-empty";p.textContent=items===null?(language==="en"?"Reviews unavailable.":"التقييمات غير متاحة حاليًا."):l.empty;list.append(p);}
+    published.slice().reverse().forEach(review=>{const card=document.createElement("article"),top=document.createElement("div"),name=document.createElement("strong"),stars=document.createElement("span"),comment=document.createElement("p"),badge=document.createElement("small");card.className="review-card";top.className="review-card-top";name.textContent=review.name;stars.className="review-card-stars";stars.textContent="★".repeat(review.rating)+"☆".repeat(5-review.rating);stars.setAttribute("aria-label",l.stars(review.rating));comment.textContent=review.comment;badge.textContent=new Date(review.createdAt).toLocaleDateString(language);top.append(name,stars);card.append(top,comment,badge);list.append(card);});drawPicker();}
+  form.addEventListener('submit',async event=>{event.preventDefault();const note=form.querySelector('.project-local-note'),button=form.querySelector('[type=submit]');if(!selected){note.textContent=labels[language].rating(0);return;}button.disabled=true;try{await harbiApi('/api/customer/reviews','POST',{display_name:form.elements.name.value.trim(),body:form.elements.comment.value.trim(),rating:selected});form.reset();selected=0;render();note.textContent=language==='en'?'Review submitted for moderation.':'تم إرسال تقييمك للمراجعة.';}catch(e){note.textContent=harbiError(e);}finally{button.disabled=false;}});
+  window.addEventListener('portfolio-language-changed',render);load();
+})();

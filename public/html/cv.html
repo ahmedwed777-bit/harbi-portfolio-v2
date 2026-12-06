@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script src="/javascript/phase2-api.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HARBI — Curriculum Vitae and professional profile.">
+  <meta name="theme-color" content="#f6f8fc">
+  <title>CV</title>
+
+  <script>
+    (() => {
+      const language = localStorage.getItem('portfolio-language') || 'ar';
+      document.documentElement.lang = language;
+      document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+      const theme = localStorage.getItem('harbi-portfolio-theme');
+      if (theme === 'light' || theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', theme);
+      }
+    })();
+
+
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/cv.css">
+  <script src="../javascript/main.js" defer></script>
+  <script src="../javascript/language.js?v=portfolio-2" defer></script>
+  <script src="../javascript/cv.js" defer></script>
+  <script src="../javascript/content-sync.js?v=admin-preview-1" defer></script>
+<link rel="stylesheet" href="/css/phase2.css">
+<script src="/javascript/analytics.js" defer></script>
+</head>
+
+<body class="cv-page">
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="index.html#home" class="logo" aria-label="HARBI — Home">
+        <svg class="brand-mark" viewBox="0 0 52 52" aria-hidden="true">
+          <path class="brand-frame" d="M8 7h36v38H8z" />
+          <path class="brand-symbol" d="m21 19-7 7 7 7M31 19l7 7-7 7M29 15l-6 22" />
+          <circle class="brand-dot" cx="40" cy="39" r="3" />
+        </svg>
+        <span class="logo-word">HARBI<span class="logo-period">.</span></span>
+      </a>
+
+      <nav class="main-nav cv-nav" id="mainNav" aria-label="CV navigation">
+        <a href="index.html#home" class="nav-link" data-cv="home">الرئيسية</a>
+        <a href="#cv-profile" class="nav-link" data-cv="profile">النبذة</a>
+        <a href="#cv-skills" class="nav-link" data-cv="skills">المهارات</a>
+        <a href="index.html#services" class="nav-link" data-cv="services">خدماتنا</a>
+        <a href="#cv-projects" class="nav-link" data-cv="projects">المشاريع</a>
+        <a href="#cv-education" class="nav-link" data-cv="education">التعليم</a>
+        <a href="account.html" class="nav-link" data-cv="clientAccount">حساب العميل</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="Toggle theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2 M12 20v2 M4.93 4.93l1.42 1.42 M17.65 17.65l1.42 1.42 M2 12h2 M20 12h2 M4.93 19.07l1.42-1.42 M17.65 6.35l1.42-1.42"></path></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 A8.5 8.5 0 1 0 20.5 14.5Z"></path></svg>
+        </button>
+        <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language" data-i18n-aria-label="languageToggleLabel"><span id="languageLabel">English</span></button>
+        <a href="index.html#home" class="nav-cta cv-home-cta"><span data-cv="backHome">الصفحة الرئيسية</span><span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="cv-main">
+    <section class="cv-hero">
+      <div class="container cv-hero-inner">
+        <div class="cv-hero-copy">
+          <div class="eyebrow"><span class="status-dot"></span><span data-cv="eyebrow">ملف مهني | سيرة ذاتية</span></div>
+          <p class="cv-kicker" data-cv="kicker">CURRICULUM VITAE · 2026</p>
+          <h1>HARBI <span data-cv="surname">MAHDI</span><i>.</i></h1>
+          <h2 data-cv="role">مهندس برمجيات | مطور ويب </h2>
+          <p class="cv-summary" data-cv="summary">طالب تقنية معلومات مهتم بتطوير الويب والبرمجة، أعمل على بناء أساس تقني متين وتحويل ما أتعلمه إلى تطبيقات عملية وتجارب رقمية واضحة وسهلة الاستخدام.</p>
+          <div class="cv-hero-actions">
+            <button class="btn btn-primary" id="savePdfButton" type="button"><span data-cv="savePdf">حفظ السيرة PDF</span><span aria-hidden="true">↓</span></button>
+            <button class="btn btn-outline" id="printButton" type="button"><span data-cv="print">طباعة</span><span aria-hidden="true">⌁</span></button>
+          </div>
+          <p class="cv-print-note" data-cv="printNote">يمكنك اختيار “Save as PDF” من نافذة الطباعة لحفظ نسخة PDF.</p>
+        </div>
+        <aside class="cv-identity-card" aria-label="Professional identity">
+          <img loading="lazy" decoding="async" class="cv-profile-photo" src="../assets/images/profile.jpg" alt="HARBI profile photo">
+          <span class="cv-card-label" data-cv="identityLabel"></span>
+          <strong>HARBI</strong>
+          <span class="cv-card-role" data-cv="identityRole">IT STUDENT · WEB DEVELOPMENT</span>
+          <div class="cv-card-code">&lt;code /&gt;</div>
+        </aside>
+      </div>
+      <div class="cv-hero-line" aria-hidden="true"></div>
+    </section>
+
+    <section class="container cv-content-grid">
+      <aside class="cv-sidebar">
+        <div class="cv-side-card" id="cv-profile">
+          <span class="cv-section-index">01 / <span data-cv="profileIndex">PROFILE</span></span>
+          <h2 data-cv="profileTitle">نبذة عني</h2>
+          <p data-cv="profileText">أدرس تقنية المعلومات، وأهتم بفهم طريقة عمل الأنظمة وبناء واجهات ويب عملية. أتعلم باستمرار وأطوّر مهاراتي في الواجهات الأمامية والخلفية وقواعد البيانات.</p>
+        </div>
+        <div class="cv-side-card cv-contact-card">
+          <span class="cv-section-index">02 / <span data-cv="contactIndex">CONTACT</span></span>
+          <h2 data-cv="contactTitle">التواصل</h2>
+          <div class="cv-contact-row"><span class="cv-contact-icon">@</span><a class="cv-contact-link" href="mailto:harbimahdi65@gmail.com">harbimahdi65@gmail.com</a></div>
+          <div class="cv-contact-row"><span class="cv-contact-icon">⌕</span><a class="cv-contact-link" href="https://wa.me/967771262174" target="_blank" rel="noopener noreferrer">+967 771 262 174</a></div>
+          <div class="cv-contact-links">
+            <a href="https://github.com/HarbiMohammedMahdi" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://linkedin.com/in/eng-harbi-mohammed-farhan-mahdi-b9b389411" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+        </div>
+        <div class="cv-side-card">
+          <span class="cv-section-index">03 / <span data-cv="languagesIndex">LANGUAGES</span></span>
+          <h2 data-cv="languagesTitle">اللغات</h2>
+          <div class="cv-language-item"><strong data-cv="arabic">العربية</strong><span data-cv="arabicLevel">اللغة الأساسية</span></div>
+          <div class="cv-language-item"><strong data-cv="english">الإنجليزية</strong><span data-cv="englishLevel">قيد التطوير</span></div>
+        </div>
+      </aside>
+
+      <div class="cv-main-column">
+        <section class="cv-section" id="cv-skills">
+          <div class="cv-section-heading"><span class="cv-section-index">04 / 01</span><h2 data-cv="skillsTitle">المهارات التقنية</h2></div>
+          <p class="cv-section-lead" data-cv="skillsLead">مجموعة التقنيات التي أتعلمها وأستخدمها في رحلتي لبناء تطبيقات الويب.</p>
+          <div class="cv-skill-groups">
+            <div class="cv-skill-group"><h3 data-cv="webSkills">تطوير الويب</h3><div class="cv-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>PHP</span></div></div>
+            <div class="cv-skill-group"><h3 data-cv="programmingSkills">لغات البرمجة</h3><div class="cv-tags"><span>Python</span><span>C++</span></div></div>
+            <div class="cv-skill-group"><h3 data-cv="databaseSkills">قواعد البيانات</h3><div class="cv-tags"><span>MySQL</span><span data-cv="sqlConcepts">Database Fundamentals</span></div></div>
+            <div class="cv-skill-group"><h3 data-cv="coreSkills">مفاهيم أساسية</h3><div class="cv-tags"><span>DOM</span><span>BOM</span><span>Local Storage</span><span>Session Storage</span><span>Responsive Design</span></div></div>
+          </div>
+        </section>
+
+        <section class="cv-section" id="cv-projects">
+          <div class="cv-section-heading"><span class="cv-section-index">05 / 02</span><h2 data-cv="projectsTitle">المشاريع والتطبيق العملي</h2></div>
+          <article class="cv-entry">
+            <div class="cv-entry-top"><h3 data-cv="portfolioProject">HARBI — الموقع الشخصي</h3><span class="cv-entry-type" data-cv="ongoing">قيد التطوير</span></div>
+            <p data-cv="portfolioDescription">بناء موقع Portfolio شخصي متجاوب ثنائي اللغة، مع دعم اتجاه RTL/LTR والوضعين الفاتح والداكن وتفاعلات واجهة المستخدم باستخدام HTML وCSS وJavaScript.</p>
+            <div class="cv-entry-meta">HTML5 · CSS3 · JavaScript</div>
+          </article>
+          <article class="cv-entry">
+            <div class="cv-entry-top"><h3 data-cv="practiceProject">تطبيقات وتمارين برمجية</h3><span class="cv-entry-type" data-cv="learning">تعلم عملي</span></div>
+            <p data-cv="practiceDescription">تطبيق المفاهيم الأساسية في JavaScript وPython وC++ من خلال تمارين ومشاريع تعليمية صغيرة.</p>
+            <div class="cv-entry-meta">JavaScript · Python · C++</div>
+          </article>
+        </section>
+
+        <section class="cv-section" id="cv-education">
+          <div class="cv-section-heading"><span class="cv-section-index">06 / 03</span><h2 data-cv="educationTitle">التعليم والشهادات</h2></div>
+          <article class="cv-entry">
+            <div class="cv-entry-top"><h3 data-cv="educationName">تقنية المعلومات (IT)</h3><span class="cv-entry-type" data-cv="studentStatus">طالب جامعي</span></div>
+            <p data-cv="educationDescription">دراسة أكاديمية في مجال تقنية المعلومات مع اهتمام بالبرمجة وتطوير الويب وقواعد البيانات.</p>
+          </article>
+          <article class="cv-entry" id="default-certificate-entry">
+            <div class="cv-entry-top"><h3 data-cv="certificateName">Level 9 — Networking Fundamentals</h3><span class="cv-entry-type" data-cv="completed">مكتمل</span></div>
+            <p data-cv="certificateDescription">دورة تناولت البروتوكولات وعناوين IP وكيفية انتقال البيانات، وآلية الطلب والاستجابة بين المتصفح والخادم.</p>
+          </article>
+          <div class="managed-certificate-list" data-managed-certificates hidden></div>
+          <div class="cv-achievement"><span class="cv-achievement-mark">✦</span><div><strong data-cv="achievementTitle">الإنجاز الأكاديمي</strong><p data-cv="achievementText">تحقيق مراتب متقدمة على مستوى الدفعة الدراسية.</p></div></div>
+        </section>
+        <section class="cv-section" id="cv-experience" data-managed-experience-section hidden>
+          <div class="cv-section-heading"><span class="cv-section-index">07 / 04</span><h2 data-managed-experience-title>الخبرات العملية</h2></div>
+          <div data-managed-experiences></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="cv-bottom-cta">
+      <div class="container cv-bottom-inner">
+        <div><span class="cv-section-index">HARBI / NEXT STEP</span><h2 data-cv="bottomTitle">لنبنِ شيئاً ذا قيمة.</h2><p data-cv="bottomText">أرحب بفرص التعلم والتعاون والمشاريع التقنية.</p></div>
+        <a class="btn btn-primary" href="contact.html"><span data-cv="contactMe">تواصل معي</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <a href="index.html#home" class="logo" aria-label="HARBI — Home"><span class="logo-word">HARBI<span class="logo-period">.</span></span></a>
+      <p data-cv="footerText">صُنع بشغف بالبرمجة والتقنية.</p>
+      <nav class="footer-socials" aria-label="روابط التواصل الاجتماعي" data-i18n-aria-label="socialLinksLabel">
+        <a class="social-link" href="https://linkedin.com/in/eng-harbi-mohammed-farhan-mahdi-b9b389411" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM4.5 10h4v10h-4zm6.5 0h3.8v1.4c.6-1 1.7-1.7 3.3-1.7 3.4 0 4.4 2.1 4.4 5.2V20h-4v-4.5c0-1.1 0-2.4-1.5-2.4s-1.8 1.1-1.8 2.3V20H11Z"/></svg></a>
+        <a class="social-link" href="https://wa.me/967771262174" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.2 7.1L4 20l1.2-3.8a8.2 8.2 0 1 1 15-4.5Z"/><path d="M9 8.2c.2-.5.4-.6.7-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.3.1.5-.1.7l-.5.6c-.2.2-.2.4-.1.6.4.7 1 1.4 1.8 2 .7.5 1.3.7 1.6.8.3.1.5 0 .6-.2l.7-.8c.2-.2.4-.3.7-.2l1.5.7c.3.1.4.3.4.5 0 .3-.2.9-.6 1.3-.4.4-1.1.6-1.8.5-.8-.1-1.8-.5-3-1.2-1.5-.9-2.5-2.2-3.1-3.1-.6-.9-.8-1.7-.8-2.3s.3-1 .5-1.3Z"/></svg></a>
+        <a class="social-link" href="mailto:harbimahdi65@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a>
+        <a class="social-link" href="https://www.facebook.com/share/1D7YrU95tU/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v1.9H7v3.1h2.9v8Z"/></svg></a>
+        <a class="social-link" href="https://www.instagram.com/har_77k/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="social-dot" cx="17.6" cy="6.7" r=".8"/></svg></a>
+        <a class="social-link" href="https://github.com/HarbiMohammedMahdi" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.2.8-.6v-2.1c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1.7 2.5 3.3 1.8.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3 1.1a10.4 10.4 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.6 1.5.2 2.6.1 2.9.7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.3.8 1 .8 2v3c0 .4.2.7.8.6A11.1 11.1 0 0 0 12 .9Z"/></svg></a>
+      </nav>
+      <span class="copyright">© <span id="currentYear">2026</span> <span data-cv="rights">جميع الحقوق محفوظة</span></span>
+    </div>
+  </footer>
+<script src="/javascript/live-content.js" defer></script>
+</body>
+</html>

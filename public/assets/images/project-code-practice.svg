@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="98" y1="54" x2="1100" y2="680" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#101923"/>
+      <stop offset="1" stop-color="#1D3341"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="302" y1="145" x2="925" y2="625" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38B8AD"/>
+      <stop offset="1" stop-color="#E8B779"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" rx="28" fill="url(#bg)"/>
+  <circle cx="1030" cy="122" r="190" fill="#38B8AD" fill-opacity=".08"/>
+  <circle cx="162" cy="608" r="210" fill="#E8B779" fill-opacity=".07"/>
+  <rect x="108" y="90" width="984" height="540" rx="22" fill="#17212D" stroke="#354858" stroke-width="2"/>
+  <path d="M130 90h940a22 22 0 0 1 22 22v48H108v-48a22 22 0 0 1 22-22Z" fill="#202D3A"/>
+  <circle cx="148" cy="128" r="7" fill="#EA817B"/>
+  <circle cx="172" cy="128" r="7" fill="#E7B968"/>
+  <circle cx="196" cy="128" r="7" fill="#63B68A"/>
+  <rect x="252" y="111" width="186" height="34" rx="8" fill="#2A3A49"/>
+  <text x="274" y="134" fill="#D6E1EA" font-family="Arial,sans-serif" font-size="15">practice.js</text>
+  <rect x="108" y="160" width="92" height="470" fill="#131D27"/>
+  <text x="143" y="218" fill="#778A9C" font-family="monospace" font-size="18">01</text>
+  <text x="143" y="264" fill="#778A9C" font-family="monospace" font-size="18">02</text>
+  <text x="143" y="310" fill="#778A9C" font-family="monospace" font-size="18">03</text>
+  <text x="143" y="356" fill="#778A9C" font-family="monospace" font-size="18">04</text>
+  <text x="143" y="402" fill="#778A9C" font-family="monospace" font-size="18">05</text>
+  <text x="143" y="448" fill="#778A9C" font-family="monospace" font-size="18">06</text>
+  <text x="143" y="494" fill="#778A9C" font-family="monospace" font-size="18">07</text>
+  <text x="143" y="540" fill="#778A9C" font-family="monospace" font-size="18">08</text>
+  <rect x="244" y="190" width="8" height="30" rx="4" fill="url(#glow)"/>
+  <text x="274" y="216" fill="#E7B968" font-family="monospace" font-size="21">const</text>
+  <text x="346" y="216" fill="#D6E1EA" font-family="monospace" font-size="21">practice = {</text>
+  <text x="302" y="262" fill="#38B8AD" font-family="monospace" font-size="21">learn</text>
+  <text x="376" y="262" fill="#D6E1EA" font-family="monospace" font-size="21">: ['JavaScript', 'Python', 'C++'],</text>
+  <text x="302" y="308" fill="#38B8AD" font-family="monospace" font-size="21">build</text>
+  <text x="376" y="308" fill="#D6E1EA" font-family="monospace" font-size="21">: smallProjects,</text>
+  <text x="302" y="354" fill="#38B8AD" font-family="monospace" font-size="21">repeat</text>
+  <text x="389" y="354" fill="#D6E1EA" font-family="monospace" font-size="21">: true</text>
+  <text x="274" y="400" fill="#D6E1EA" font-family="monospace" font-size="21">};</text>
+  <rect x="738" y="432" width="294" height="136" rx="16" fill="#223440" stroke="#38B8AD" stroke-opacity=".4" stroke-width="2"/>
+  <circle cx="782" cy="478" r="16" fill="#38B8AD" fill-opacity=".2"/>
+  <path d="m775 478 5 5 10-11" stroke="#38B8AD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="814" y="484" fill="#F1F5F9" font-family="Arial,sans-serif" font-size="18" font-weight="700">Small steps,</text>
+  <text x="814" y="511" fill="#A5B2C4" font-family="Arial,sans-serif" font-size="18">steady progress.</text>
+  <text x="244" y="594" fill="#38B8AD" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="3">LEARN  ·  BUILD  ·  IMPROVE</text>
+</svg>

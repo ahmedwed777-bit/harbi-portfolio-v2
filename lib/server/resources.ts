@@ -1,0 +1,17 @@
+import { z } from 'zod';
+const title=z.string().trim().min(1).max(200);
+const short=z.string().max(200);
+const description=z.string().max(10000);
+const ordering=z.object({published:z.boolean().optional(),sort_order:z.number().int().min(0).max(100000).optional()});
+const image=z.string().max(2048).refine(s=>s===''||(/^\/assets\/[a-zA-Z0-9._/-]+$/.test(s)&&!s.includes('..')),'Use a bundled asset path; storage publication will be handled separately.');
+const project=ordering.extend({title,title_en:short.optional(),category:short.optional(),category_ar:short.optional(),category_en:short.optional(),summary:description.optional(),summary_en:description.optional(),status:short.optional(),status_en:short.optional(),image:image.optional(),image_alt_ar:short.optional(),image_alt_en:short.optional(),tags:z.array(short).max(30).optional(),featured:z.boolean().optional(),year:z.union([z.string().trim().regex(/^(?:[0-9]{4})?$/),z.number().int().min(1000).max(9999).transform(v=>String(v))]).optional()}).strict();
+const service=ordering.extend({name:title,name_en:short.optional(),description:description.optional(),description_en:description.optional(),image:image.optional(),contact_service:short.optional()}).strict();
+const credential=ordering.extend({type:z.enum(['certificate','experience']),title,title_en:short.optional(),organization:short.optional(),date_label:short.optional(),description:description.optional(),description_en:description.optional(),file_path:z.string().max(500).optional()}).strict();
+const skill=ordering.extend({name:title.max(100),name_en:short.optional(),level:short.optional()}).strict();
+const content=ordering.extend({content_ar:description.optional(),content_en:description.optional()}).strict();
+const moderation=z.object({status:z.enum(['pending','approved','rejected'])}).strict();
+export const editable={projects:project,services:service,credentials:credential,skills:skill,site_content:content};
+export const patchable={...Object.fromEntries(Object.entries(editable).map(([k,v])=>[k,v.partial()])),comments:moderation,reviews:moderation,service_requests:z.object({status:z.enum(['new','reviewing','accepted','in_progress','completed','rejected','cancelled','archived'])}).strict(),contact_messages:z.object({status:z.enum(['new','read','archived'])}).strict()} as Record<string,z.ZodType<Record<string,unknown>>>;
+export const adminReadable=new Set([...Object.keys(editable),'profiles','user_roles','comments','reviews','service_requests','contact_messages','project_likes','project_images','media_files','site_settings','request_status_history','notifications','visitor_sessions','analytics_events','analytics_daily','login_events','audit_logs']);
+export const published=new Set(Object.keys(editable));
+export const idSchema=z.string().min(1).max(100).regex(/^[a-zA-Z0-9_-]+$/);

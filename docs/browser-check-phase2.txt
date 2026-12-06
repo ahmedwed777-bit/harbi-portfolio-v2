@@ -1,0 +1,49 @@
+Static public pages in Chromium; requests intercepted as 503 (database unavailable); external assets blocked. Not live integration.
+1280px index: NOT RUN / Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://harbi.local/html/index.html
+Call log:
+  - navigating to "https://harbi.local/html/index.html", waiting until "domcontentloaded"
+
+1280px projects: NOT RUN / Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://harbi.local/html/projects.html
+Call log:
+  - navigating to "https://harbi.local/html/projects.html", waiting until "domcontentloaded"
+
+1280px services: NOT RUN / Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://harbi.local/html/services.html
+Call log:
+  - navigating to "https://harbi.local/html/services.html", waiting until "domcontentloaded"
+
+1280px cv: NOT RUN / Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://harbi.local/html/cv.html
+Call log:
+  - navigating to "https://harbi.local/html/cv.html", waiting until "domcontentloaded"
+
+1280px contact: NOT RUN / Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://harbi.local/html/contact.html
+Call log:
+  - navigating to "https://harbi.local/html/contact.html", waiting until "domcontentloaded"
+
+1280px account: NOT RUN / Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://harbi.local/html/account.html
+Call log:
+  - navigating to "https://harbi.local/html/account.html", waiting until "domcontentloaded"
+
+390px index: NOT RUN / Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://harbi.local/html/index.html
+Call log:
+  - navigating to "https://harbi.local/html/index.html", waiting until "domcontentloaded"
+
+390px projects: NOT RUN / Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://harbi.local/html/projects.html
+Call log:
+  - navigating to "https://harbi.local/html/projects.html", waiting until "domcontentloaded"
+
+390px services: NOT RUN / Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://harbi.local/html/services.html
+Call log:
+  - navigating to "https://harbi.local/html/services.html", waiting until "domcontentloaded"
+
+390px cv: NOT RUN / Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://harbi.local/html/cv.html
+Call log:
+  - navigating to "https://harbi.local/html/cv.html", waiting until "domcontentloaded"
+
+390px contact: NOT RUN / Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://harbi.local/html/contact.html
+Call log:
+  - navigating to "https://harbi.local/html/contact.html", waiting until "domcontentloaded"
+
+390px account: NOT RUN / Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://harbi.local/html/account.html
+Call log:
+  - navigating to "https://harbi.local/html/account.html", waiting until "domcontentloaded"
+

@@ -78,33 +78,15 @@
             </a>
 
     <nav class="main-nav" id="mainNav">
-
-    <a href="#home" class="nav-link active"
-        data-i18n="home">الرئيسية</a>
-
-    <a href="#about" class="nav-link"
-        data-i18n="about">من أنا</a>
-
-    <a href="#skills" class="nav-link"
-        data-i18n="skills">مهاراتي</a>
-
-    <a href="#services" class="nav-link"
-        data-i18n="services">خدماتنا</a>
-
-    <a href="#projects" class="nav-link"
-        data-i18n="projects">مشاريعي</a>
-
-    <a href="#assistant" class="nav-link"
-        data-i18n="aiAssistant">مساعدي الذكي</a>
-
-    <a href="./cv.html" class="nav-link"
-        data-i18n="resume">السيرة الذاتية</a>
-
-    <a href="./contact.html" class="nav-link"
-        data-i18n="contact">تواصل معي</a>
-    <a href="./account.html" class="nav-link" data-i18n="clientAccount">حساب العميل</a>
-
-    </nav>
+        <a href="#about" class="nav-link" data-i18n="about">مقدمة عني</a>
+        <a href="cv.html" class="nav-link" data-i18n="resume">السيرة الذاتية</a>
+        <a href="#skills" class="nav-link" data-i18n="skills">المهارات والتقنيات</a>
+        <a href="#assistant" class="nav-link" data-i18n="aiAssistant">مساعدك الذكي</a>
+        <a href="#projects" class="nav-link" data-i18n="projects">مشاريعي</a>
+        <a href="#services" class="nav-link" data-i18n="services">خدماتي</a>
+        <a href="contact.html" class="nav-link" data-i18n="contact">لديك فكرة؟ تواصل معي</a>
+        <a href="account.html" class="nav-link" data-i18n="clientAccount">تسجيل الدخول</a>
+      </nav>
 
             <div class="nav-actions">
 
@@ -384,134 +366,15 @@
 
                 </a>
 
-            </div>
-
+             
+   </div>
+   
         </div>
-
     </section>
 
 
     <!-- =================================
          PORTFOLIO AI ASSISTANT
-    ================================== -->
-
-    <section class="assistant-section" id="assistant" aria-labelledby="assistantTitle">
-        <div class="container assistant-layout">
-            <div class="assistant-intro">
-                <span class="assistant-kicker"><span class="assistant-sparkle" aria-hidden="true">✦</span><span data-i18n="assistantKicker">مساعد حربي الذكي</span></span>
-                <h2 id="assistantTitle" data-i18n="assistantTitle">اسألني عن مشاريعي أو فكرتك القادمة.</h2>
-                <p data-i18n="assistantDescription">مساعد تفاعلي يعرّفك على أعمالي ومهاراتي ويساعدك على صياغة فكرة مشروعك. سجّل الدخول بحساب Puter لبدء المحادثة.</p>
-                <ul class="assistant-highlights">
-                    <li><span aria-hidden="true">✓</span><span data-i18n="assistantFeatureOne">إجابات بالعربية والإنجليزية</span></li>
-                    <li><span aria-hidden="true">✓</span><span data-i18n="assistantFeatureTwo">معلومات عن المشاريع والخدمات</span></li>
-                    <li><span aria-hidden="true">✓</span><span data-i18n="assistantFeatureThree">محادثة مباشرة وآمنة عبر Puter</span></li>
-                </ul>
-            </div>
-
-            <div class="assistant-card">
-                <div class="assistant-card-head">
-                    <div class="assistant-avatar" aria-hidden="true"><span>H</span><i>✦</i></div>
-                    <div class="assistant-card-identity">
-                        <strong data-i18n="assistantKicker">مساعد حربي الذكي</strong>
-                        <span class="assistant-status"><i></i><span data-assistant-status data-i18n="assistantOnline">جاهز للمحادثة</span></span>
-                    </div>
-                    <span class="assistant-powered">PUTER</span>
-                </div>
-
-                <div class="assistant-auth-row">
-                    <span data-i18n="assistantSignInRequired">يتطلب استخدام المساعد تسجيل الدخول إلى Puter.</span>
-                    <button class="assistant-auth-button" type="button" data-assistant-auth>
-                        <span data-i18n="assistantSignIn">تسجيل الدخول عبر Puter</span><span aria-hidden="true">↗</span>
-                    </button>
-                </div>
-
-                <div class="assistant-messages" data-assistant-messages role="log" aria-live="polite" aria-relevant="additions text" aria-label="محادثة المساعد">
-                    <div class="assistant-message assistant-message-ai"><span class="assistant-message-label">HARBI AI</span><p data-i18n="assistantWelcome">مرحباً! اسألني عن مشاريع حربي أو مهاراته أو أخبرني عن فكرة تعمل عليها.</p></div>
-                </div>
-
-                <div class="assistant-suggestions" aria-label="أسئلة مقترحة">
-                    <button type="button" data-assistant-prompt data-i18n="assistantPromptProjects">أخبرني عن المشاريع</button>
-                    <button type="button" data-assistant-prompt data-i18n="assistantPromptServices">ما الخدمات التي تقدمها؟</button>
-                    <button type="button" data-assistant-prompt data-i18n="assistantPromptIdea">أريد مناقشة فكرة</button>
-                </div>
-
-                <form class="assistant-composer" data-assistant-form>
-                    <label class="sr-only" for="assistantInput" data-i18n="assistantPlaceholder">اكتب سؤالك هنا...</label>
-                    <textarea id="assistantInput" name="message" rows="1" maxlength="1600" data-i18n-placeholder="assistantPlaceholder" placeholder="اكتب سؤالك هنا..." required></textarea>
-                    <button class="assistant-send" type="submit" data-i18n-aria-label="assistantSend" aria-label="إرسال الرسالة"><span aria-hidden="true">↑</span></button>
-                </form>
-                <p class="assistant-footnote" data-i18n="assistantFooterNote">تُدار المحادثة بواسطة Puter. يتطلب بدء الدردشة حساب Puter.</p>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- =================================
-         TECHNOLOGY STRIP
-    ================================== -->
-
-    <section id="skills" class="tech-strip">
-
-        <div class="container">
-
-            <div class="tech-heading">
-
-                <span data-i18n="techHeading">
-                    TECHNOLOGIES I WORK WITH
-                </span>
-
-                <span data-i18n="techSubHeading">
-                    LEARN · BUILD · IMPROVE
-                </span>
-
-            </div>
-
-            <div class="tech-list">
-
-    <div class="tech-item">
-        <i class="devicon-html5-plain colored"></i>
-        <span>HTML5</span>
-    </div>
-
-    <div class="tech-item">
-        <i class="devicon-css3-plain colored"></i>
-        <span>CSS3</span>
-    </div>
-
-    <div class="tech-item">
-        <i class="devicon-javascript-plain colored"></i>
-        <span>JavaScript</span>
-    </div>
-
-    <div class="tech-item">
-        <i class="devicon-php-plain colored"></i>
-        <span>PHP</span>
-    </div>
-
-    <div class="tech-item">
-        <i class="devicon-python-plain colored"></i>
-        <span>Python</span>
-    </div>
-
-    <div class="tech-item">
-        <i class="devicon-cplusplus-plain colored"></i>
-        <span>C++</span>
-    </div>
-
-    <div class="tech-item">
-        <i class="devicon-mysql-plain colored"></i>
-        <span>MySQL</span>
-    </div>
- 
-   </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- =================================
-         ABOUT PREVIEW
     ================================== -->
 
     <section class="section-padding" id="about">
@@ -575,43 +438,131 @@
 
 
     <!-- =================================
-         SERVICES CAROUSEL
+         TECHNOLOGY STRIP
     ================================== -->
 
-    <section class="section-padding services-preview" id="services" aria-labelledby="servicesTitle">
+    <section id="skills" class="tech-strip">
+
         <div class="container">
-            <div class="section-top">
-                <div>
-                    <span class="section-kicker" data-i18n="servicesKicker">03 — خدماتنا</span>
-                    <h2 id="servicesTitle" data-i18n="servicesTitle">حلول رقمية تناسب احتياجك</h2>
-                    <p class="section-description" data-i18n="servicesDescription">أساعدك على تحويل فكرتك إلى تجربة عملية، من تطوير المواقع والتطبيقات إلى التعلم التقني عبر الإنترنت.</p>
-                </div>
-                <span class="section-note" data-i18n="serviceDeliveryNote">DESIGN · DEVELOPMENT · LEARNING</span>
+
+            <div class="tech-heading">
+
+                <span data-i18n="techHeading">
+                    TECHNOLOGIES I WORK WITH
+                </span>
+
+                <span data-i18n="techSubHeading">
+                    LEARN · BUILD · IMPROVE
+                </span>
+
+         
+    
+   </div>
+   
+
+            <div class="tech-list" id="all-technologies" tabindex="0" aria-label="Technologies">
+
+    <div class="tech-item">
+        <i class="devicon-html5-plain colored"></i>
+        <span>HTML5</span>
+    </div>
+
+    <div class="tech-item">
+        <i class="devicon-css3-plain colored"></i>
+        <span>CSS3</span>
+    </div>
+
+    <div class="tech-item">
+        <i class="devicon-javascript-plain colored"></i>
+        <span>JavaScript</span>
+    </div>
+
+    <div class="tech-item">
+        <i class="devicon-php-plain colored"></i>
+        <span>PHP</span>
+    </div>
+
+    <div class="tech-item">
+        <i class="devicon-python-plain colored"></i>
+        <span>Python</span>
+    </div>
+
+    <div class="tech-item">
+        <i class="devicon-cplusplus-plain colored"></i>
+        <span>C++</span>
+    </div>
+
+    <div class="tech-item">
+        <i class="devicon-mysql-plain colored"></i>
+        <span>MySQL</span>
+    </div>
+<div class="tech-item"><i class="devicon-react-original colored"></i><span>React</span></div>
+<div class="tech-item"><i class="devicon-dotnetcore-plain colored"></i><span>.NET</span></div>
+ 
+   </div>
+<div class="tech-more"><a class="btn btn-outline" href="./technologies.html" data-i18n="allTechnologies">عرض كل التقنيات</a></div>
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         ABOUT PREVIEW
+    ================================== -->
+
+    <section class="assistant-section" id="assistant" aria-labelledby="assistantTitle">
+        <div class="container assistant-layout">
+            <div class="assistant-intro">
+                <span class="assistant-kicker"><span class="assistant-sparkle" aria-hidden="true">✦</span><span data-i18n="assistantKicker">مساعد حربي الذكي</span></span>
+                <h2 id="assistantTitle" data-i18n="assistantTitle">اسألني عن مشاريعي أو فكرتك القادمة.</h2>
+                <p data-i18n="assistantDescription">مساعد تفاعلي يعرّفك على أعمالي ومهاراتي ويساعدك على صياغة فكرة مشروعك. سجّل الدخول بحساب Puter لبدء المحادثة.</p>
+                <ul class="assistant-highlights">
+                    <li><span aria-hidden="true">✓</span><span data-i18n="assistantFeatureOne">إجابات بالعربية والإنجليزية</span></li>
+                    <li><span aria-hidden="true">✓</span><span data-i18n="assistantFeatureTwo">معلومات عن المشاريع والخدمات</span></li>
+                    <li><span aria-hidden="true">✓</span><span data-i18n="assistantFeatureThree">محادثة مباشرة وآمنة عبر Puter</span></li>
+                </ul>
             </div>
 
-            <div class="services-carousel" role="region" aria-label="خدماتنا" data-i18n-aria-label="services">
-                <div class="services-arrows" aria-hidden="false">
-                    <button type="button" data-services-prev aria-label="الخدمة السابقة">‹</button>
-                    <button type="button" data-services-next aria-label="الخدمة التالية">›</button>
+            <div class="assistant-card">
+                <div class="assistant-card-head">
+                    <div class="assistant-avatar" aria-hidden="true"><span>H</span><i>✦</i></div>
+                    <div class="assistant-card-identity">
+                        <strong data-i18n="assistantKicker">مساعد حربي الذكي</strong>
+                        <span class="assistant-status"><i></i><span data-assistant-status data-i18n="assistantOnline">جاهز للمحادثة</span></span>
+                    </div>
+                    <span class="assistant-powered">PUTER</span>
                 </div>
-                <div class="services-track" data-services-track tabindex="0" aria-label="معرض الخدمات" data-i18n-aria-label="services">
-                    <!-- Cards are rendered from the editable services catalog. -->
+
+                <div class="assistant-auth-row">
+                    <span data-i18n="assistantSignInRequired">يتطلب استخدام المساعد تسجيل الدخول إلى Puter.</span>
+                    <button class="assistant-auth-button" type="button" data-assistant-auth>
+                        <span data-i18n="assistantSignIn">تسجيل الدخول عبر Puter</span><span aria-hidden="true">↗</span>
+                    </button>
                 </div>
-            </div>
-            <div class="services-carousel-footer">
-                <p class="project-local-note" data-i18n="servicesDragHint">اسحب البطاقات أو استخدم الأسهم لاستعراض الخدمات.</p>
-                <span class="services-carousel-status" data-services-status aria-live="polite">01 / 03</span>
-                <a href="./services.html" class="btn btn-outline services-all-link">
-                    <span data-services-all-label data-i18n="servicesViewAll">عرض كل الخدمات</span>
-                    <span aria-hidden="true">↗</span>
-                </a>
+
+                <div class="assistant-messages" data-assistant-messages role="log" aria-live="polite" aria-relevant="additions text" aria-label="محادثة المساعد">
+                    <div class="assistant-message assistant-message-ai"><span class="assistant-message-label">HARBI AI</span><p data-i18n="assistantWelcome">مرحباً! اسألني عن مشاريع حربي أو مهاراته أو أخبرني عن فكرة تعمل عليها.</p></div>
+                </div>
+
+                <div class="assistant-suggestions" aria-label="أسئلة مقترحة">
+                    <button type="button" data-assistant-prompt data-i18n="assistantPromptProjects">أخبرني عن المشاريع</button>
+                    <button type="button" data-assistant-prompt data-i18n="assistantPromptServices">ما الخدمات التي تقدمها؟</button>
+                    <button type="button" data-assistant-prompt data-i18n="assistantPromptIdea">أريد مناقشة فكرة</button>
+                </div>
+
+                <form class="assistant-composer" data-assistant-form>
+                    <label class="sr-only" for="assistantInput" data-i18n="assistantPlaceholder">اكتب سؤالك هنا...</label>
+                    <textarea id="assistantInput" name="message" rows="1" maxlength="1600" data-i18n-placeholder="assistantPlaceholder" placeholder="اكتب سؤالك هنا..." required></textarea>
+                    <button class="assistant-send" type="submit" data-i18n-aria-label="assistantSend" aria-label="إرسال الرسالة"><span aria-hidden="true">↑</span></button>
+                </form>
+                <p class="assistant-footnote" data-i18n="assistantFooterNote">تُدار المحادثة بواسطة Puter. يتطلب بدء الدردشة حساب Puter.</p>
             </div>
         </div>
     </section>
 
 
     <!-- =================================
-         FEATURED PROJECTS
+         SERVICES CAROUSEL
     ================================== -->
 
     <section class="section-padding projects-preview"
@@ -661,6 +612,42 @@
 
         </div>
 
+    </section>
+
+
+    <!-- =================================
+         FEATURED PROJECTS
+    ================================== -->
+
+    <section class="section-padding services-preview" id="services" aria-labelledby="servicesTitle">
+        <div class="container">
+            <div class="section-top">
+                <div>
+                    <span class="section-kicker" data-i18n="servicesKicker">03 — خدماتنا</span>
+                    <h2 id="servicesTitle" data-i18n="servicesTitle">حلول رقمية تناسب احتياجك</h2>
+                    <p class="section-description" data-i18n="servicesDescription">أساعدك على تحويل فكرتك إلى تجربة عملية، من تطوير المواقع والتطبيقات إلى التعلم التقني عبر الإنترنت.</p>
+                </div>
+                <span class="section-note" data-i18n="serviceDeliveryNote">DESIGN · DEVELOPMENT · LEARNING</span>
+            </div>
+
+            <div class="services-carousel" role="region" aria-label="خدماتنا" data-i18n-aria-label="services">
+                <div class="services-arrows" aria-hidden="false">
+                    <button type="button" data-services-prev aria-label="الخدمة السابقة">‹</button>
+                    <button type="button" data-services-next aria-label="الخدمة التالية">›</button>
+                </div>
+                <div class="services-track" data-services-track tabindex="0" aria-label="معرض الخدمات" data-i18n-aria-label="services">
+                    <!-- Cards are rendered from the editable services catalog. -->
+                </div>
+            </div>
+            <div class="services-carousel-footer">
+                <p class="project-local-note" data-i18n="servicesDragHint">اسحب البطاقات أو استخدم الأسهم لاستعراض الخدمات.</p>
+                <span class="services-carousel-status" data-services-status aria-live="polite">01 / 03</span>
+                <a href="./services.html" class="btn btn-outline services-all-link">
+                    <span data-services-all-label data-i18n="servicesViewAll">عرض كل الخدمات</span>
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </div>
     </section>
 
     <section class="section-padding reviews-section" id="reviews">

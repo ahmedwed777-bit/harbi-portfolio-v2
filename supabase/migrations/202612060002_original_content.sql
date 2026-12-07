@@ -1,62 +1,7 @@
 -- Original bundled content, not customer data or simulated activity.
 begin;
-insert into public.projects (id,title,title_en,category,category_ar,category_en,summary,summary_en,status,status_en,image,image_alt_ar,image_alt_en,tags,featured,year,published,sort_order) values ('harbi-portfolio','موقع HARBI الشخصي','HARBI Personal Portfolio','web','تطوير الويب','Web development','موقع شخصي ثنائي اللغة لعرض نبذتي ومهاراتي وأعمالي، مع دعم اتجاهي RTL وLTR والثيمين الفاتح والداكن.','A bilingual personal website for presenting my profile, skills, and work, with RTL/LTR and light/dark theme support.','قيد التطوير','In progress','/assets/images/project-harbi.jfif','تصميم تجريبي لواجهة موقع HARBI الشخصي','HARBI personal portfolio interface preview',ARRAY['HTML5','CSS3','JavaScript']::text[],true,'2026',true,0) on conflict (id) do nothing;
-INSERT INTO public.projects (
-    id,
-    title,
-    title_en,
-    category,
-    category_ar,
-    category_en,
-    summary,
-    summary_en,
-    status,
-    status_en,
-    image,
-    image_alt_ar,
-    image_alt_en,
-    tags,
-    featured,
-    year,
-    published,
-    sort_order
-)
-VALUES (
-    'coding-practice',
-    'منصة #ONE_CODE',
-    'OneCode Platform',
-    'web',
-    'تطوير المنصات الإلكترونية',
-    'Web Platform Development',
-    'منصة برمجية متخصصة في تعلم البرمجة وتطوير المهارات التقنية من خلال التطبيقات العملية والأدوات البرمجية ضمن بيئة تعليمية متكاملة.',
-    'A coding platform designed to enhance programming and technical skills through practical applications and development tools within an integrated learning environment.',
-    'قيد التطوير',
-    'In Progress',
-    '/assets/images/project-onecode.jfif',
-    'واجهة منصة OneCode البرمجية',
-    'OneCode Programming Platform Interface',
-    ARRAY['JavaScript', 'Python', 'C++']::text[],
-    true,
-    '2026',
-    true,
-    1
-)
-ON CONFLICT (id) DO UPDATE SET
-    title = EXCLUDED.title,
-    title_en = EXCLUDED.title_en,
-    category = EXCLUDED.category,
-    category_ar = EXCLUDED.category_ar,
-    category_en = EXCLUDED.category_en,
-    summary = EXCLUDED.summary,
-    summary_en = EXCLUDED.summary_en,
-    status = EXCLUDED.status,
-    status_en = EXCLUDED.status_en,
-    image = EXCLUDED.image,
-    image_alt_ar = EXCLUDED.image_alt_ar,
-    image_alt_en = EXCLUDED.image_alt_en,
-    tags = EXCLUDED.tags,
-    updated_at = NOW();
---insert into public.projects (id,title,title_en,category,category_ar,category_en,summary,summary_en,status,status_en,image,image_alt_ar,image_alt_en,tags,featured,year,published,sort_order) values ('coding-practice','	منصة OneCode','OneCode Platform','web','تطبيقات تعليمية','Learning projects','تطبيق المفاهيم الأساسية في JavaScript وPython وC++ من خلال تمارين ومشاريع تعليمية صغيرة.','Applying core JavaScript, Python, and C++ concepts through exercises and small learning projects.','تطبيق تعليمي','Learning project','/assets/images/project-onecode.jfif','رسم توضيحي لملف تمارين برمجية','Illustration of a programming practice workspace',ARRAY['JavaScript','Python','C++']::text[],true,'2026',true,1) on conflict (id) do nothing;
+insert into public.projects (id,title,title_en,category,category_ar,category_en,summary,summary_en,status,status_en,image,image_alt_ar,image_alt_en,tags,featured,year,published,sort_order) values ('harbi-portfolio','موقع HARBI الشخصي','HARBI Personal Portfolio','web','تطوير الويب','Web development','موقع شخصي ثنائي اللغة لعرض نبذتي ومهاراتي وأعمالي، مع دعم اتجاهي RTL وLTR والثيمين الفاتح والداكن.','A bilingual personal website for presenting my profile, skills, and work, with RTL/LTR and light/dark theme support.','قيد التطوير','In progress','/assets/images/project-portfolio.svg','تصميم تجريبي لواجهة موقع HARBI الشخصي','HARBI personal portfolio interface preview',ARRAY['HTML5','CSS3','JavaScript']::text[],true,'2026',true,0) on conflict (id) do nothing;
+insert into public.projects (id,title,title_en,category,category_ar,category_en,summary,summary_en,status,status_en,image,image_alt_ar,image_alt_en,tags,featured,year,published,sort_order) values ('coding-practice','منصة #ONE_CODE','OneCode Platform','web','تطوير المنصات الإلكترونية','Web Platform Development','منصة برمجية متخصصة في تعلم البرمجة وتطوير المهارات التقنية من خلال التطبيقات العملية والأدوات البرمجية.','A coding platform for learning programming and developing technical skills through practical applications and development tools.','قيد التطوير','In progress','/assets/images/project-onecode.jfif','واجهة منصة OneCode البرمجية','OneCode Programming Platform Interface',ARRAY['JavaScript','Python','C++']::text[],true,'2026',true,1) on conflict (id) do nothing;
 insert into public.services (id,name,name_en,description,description_en,image,contact_service,published,sort_order) values ('web-development','تطوير مواقع الويب','Web Development','تصميم وتطوير مواقع سريعة ومتجاوبة، من المواقع التعريفية إلى المتاجر والمنصات الرقمية.','Design and development of fast, responsive websites, from portfolios to stores and digital platforms.','/assets/images/service-web-development.svg','website',true,0) on conflict (id) do nothing;
 insert into public.services (id,name,name_en,description,description_en,image,contact_service,published,sort_order) values ('mobile-apps','تطبيقات الموبايل','Mobile App Development','بناء تجارب موبايل عملية وسهلة الاستخدام لأنظمة Android وiOS، من الفكرة إلى واجهات قابلة للتوسع.','Practical, easy-to-use Android and iOS experiences, from the first product idea to scalable interfaces.','/assets/images/service-mobile-apps.svg','mobile',true,1) on conflict (id) do nothing;
 insert into public.services (id,name,name_en,description,description_en,image,contact_service,published,sort_order) values ('online-lessons','دروس تعليمية أونلاين','Online Learning','دروس مباشرة وعملية في البرمجة وتطوير الويب، مصممة لتناسب مستواك وتساعدك على بناء مشاريع حقيقية.','Live, hands-on programming and web development lessons tailored to your level and focused on real projects.','/assets/images/service-online-learning.svg','course',true,2) on conflict (id) do nothing;
@@ -70,7 +15,7 @@ insert into public.skills (id,name,name_en,published,sort_order) values ('skill-
 insert into public.skills (id,name,name_en,published,sort_order) values ('skill-6','MySQL','MySQL',true,6) on conflict (id) do nothing;
 insert into public.site_content (id,content_ar,content_en,published,sort_order) values ('cv-summary','طالب تقنية معلومات مهتم بتطوير الويب والبرمجة، أعمل على بناء أساس تقني متين وتحويل ما أتعلمه إلى تطبيقات عملية وتجارب رقمية واضحة وسهلة الاستخدام.','An Information Technology student interested in web development and programming, building a strong technical foundation and turning learning into practical applications and clear, user-friendly digital experiences.',true,0) on conflict (id) do nothing;
 insert into public.site_content (id,content_ar,content_en,published,sort_order) values ('cv-profileText','أدرس تقنية المعلومات، وأهتم بفهم طريقة عمل الأنظمة وبناء واجهات ويب عملية. أتعلم باستمرار وأطوّر مهاراتي في الواجهات الأمامية والخلفية وقواعد البيانات.','I study Information Technology and enjoy understanding how systems work and building practical web interfaces. I continuously learn and develop my skills in frontend, backend, and databases.',true,1) on conflict (id) do nothing;
-insert into public.site_content (id,content_ar,content_en,published,sort_order) values ('cv-educationName','تقنية المعلومات (IT)','Information Technology (IT)',true,2) on conflict (id) do nothing;
+insert into public.site_content (id,content_ar,content_en,published,sort_order) values ('cv-educationName','بكالوريوس تقنية المعلومات وعلوم الحاسوب','Bachelor’s in Information Technology and Computer Science',true,2) on conflict (id) do nothing;
 insert into public.site_content (id,content_ar,content_en,published,sort_order) values ('cv-educationDescription','دراسة أكاديمية في مجال تقنية المعلومات مع اهتمام بالبرمجة وتطوير الويب وقواعد البيانات.','Academic studies in Information Technology, with an interest in programming, web development, and databases.',true,3) on conflict (id) do nothing;
 insert into public.site_content (id,content_ar,content_en,published,sort_order) values ('cv-achievementTitle','الإنجاز الأكاديمي','Academic Achievement',true,4) on conflict (id) do nothing;
 insert into public.site_content (id,content_ar,content_en,published,sort_order) values ('cv-achievementText','تحقيق مراتب متقدمة على مستوى الدفعة الدراسية.','Achieved high academic rankings within the class.',true,5) on conflict (id) do nothing;

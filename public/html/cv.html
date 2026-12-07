@@ -49,13 +49,14 @@
       </a>
 
       <nav class="main-nav cv-nav" id="mainNav" aria-label="CV navigation">
-        <a href="index.html#home" class="nav-link" data-cv="home">الرئيسية</a>
-        <a href="#cv-profile" class="nav-link" data-cv="profile">النبذة</a>
-        <a href="#cv-skills" class="nav-link" data-cv="skills">المهارات</a>
-        <a href="index.html#services" class="nav-link" data-cv="services">خدماتنا</a>
-        <a href="#cv-projects" class="nav-link" data-cv="projects">المشاريع</a>
-        <a href="#cv-education" class="nav-link" data-cv="education">التعليم</a>
-        <a href="account.html" class="nav-link" data-cv="clientAccount">حساب العميل</a>
+        <a href="index.html#about" class="nav-link" data-i18n="about">مقدمة عني</a>
+        <a href="cv.html" class="nav-link active" data-i18n="resume" aria-current="page">السيرة الذاتية</a>
+        <a href="index.html#skills" class="nav-link" data-i18n="skills">المهارات والتقنيات</a>
+        <a href="index.html#assistant" class="nav-link" data-i18n="aiAssistant">مساعدك الذكي</a>
+        <a href="projects.html" class="nav-link" data-i18n="projects">مشاريعي</a>
+        <a href="services.html" class="nav-link" data-i18n="services">خدماتي</a>
+        <a href="contact.html" class="nav-link" data-i18n="contact">لديك فكرة؟ تواصل معي</a>
+        <a href="account.html" class="nav-link" data-i18n="clientAccount">تسجيل الدخول</a>
       </nav>
 
       <div class="nav-actions">
@@ -128,7 +129,7 @@
           <div class="cv-skill-groups">
             <div class="cv-skill-group"><h3 data-cv="webSkills">تطوير الويب</h3><div class="cv-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>PHP</span></div></div>
             <div class="cv-skill-group"><h3 data-cv="programmingSkills">لغات البرمجة</h3><div class="cv-tags"><span>Python</span><span>C++</span></div></div>
-            <div class="cv-skill-group"><h3 data-cv="databaseSkills">قواعد البيانات</h3><div class="cv-tags"><span>MySQL</span><span data-cv="sqlConcepts">Database Fundamentals</span></div></div>
+            <div class="cv-skill-group"><h3 data-cv="frameworkSkills">أطر العمل</h3><div class="cv-tags"><span>React</span><span>.NET</span></div></div><div class="cv-skill-group"><h3 data-cv="databaseSkills">قواعد البيانات</h3><div class="cv-tags"><span>MySQL</span><span data-cv="sqlConcepts">Database Fundamentals</span></div></div>
             <div class="cv-skill-group"><h3 data-cv="coreSkills">مفاهيم أساسية</h3><div class="cv-tags"><span>DOM</span><span>BOM</span><span>Local Storage</span><span>Session Storage</span><span>Responsive Design</span></div></div>
           </div>
         </section>
@@ -138,24 +139,20 @@
           <article class="cv-entry">
             <div class="cv-entry-top"><h3 data-cv="portfolioProject">HARBI — الموقع الشخصي</h3><span class="cv-entry-type" data-cv="ongoing">قيد التطوير</span></div>
             <p data-cv="portfolioDescription">بناء موقع Portfolio شخصي متجاوب ثنائي اللغة، مع دعم اتجاه RTL/LTR والوضعين الفاتح والداكن وتفاعلات واجهة المستخدم باستخدام HTML وCSS وJavaScript.</p>
-            <div class="cv-entry-meta">HTML5 · CSS3 · JavaScript</div>
+            <div class="cv-entry-meta">HTML5 · CSS3 · JavaScript</div><a href="https://github.com/HarbiMohammedMahdi" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </article>
           <article class="cv-entry">
-            <div class="cv-entry-top"><h3 data-cv="practiceProject">تطبيقات وتمارين برمجية</h3><span class="cv-entry-type" data-cv="learning">تعلم عملي</span></div>
-            <p data-cv="practiceDescription">تطبيق المفاهيم الأساسية في JavaScript وPython وC++ من خلال تمارين ومشاريع تعليمية صغيرة.</p>
-            <div class="cv-entry-meta">JavaScript · Python · C++</div>
+            <div class="cv-entry-top"><h3 data-cv="practiceProject">منصة #ONE_CODE</h3><span class="cv-entry-type" data-cv="learning">تعلم عملي</span></div>
+            <p data-cv="practiceDescription">منصة لتعلم البرمجة وتطوير المهارات التقنية من خلال التطبيقات العملية.</p>
+            <div class="cv-entry-meta">JavaScript · Python · C++</div><a href="https://github.com/HarbiMohammedMahdi" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </article>
         </section>
 
         <section class="cv-section" id="cv-education">
           <div class="cv-section-heading"><span class="cv-section-index">06 / 03</span><h2 data-cv="educationTitle">التعليم والشهادات</h2></div>
           <article class="cv-entry">
-            <div class="cv-entry-top"><h3 data-cv="educationName">تقنية المعلومات (IT)</h3><span class="cv-entry-type" data-cv="studentStatus">طالب جامعي</span></div>
+            <div class="cv-entry-top"><h3 data-cv="educationName">بكالوريوس تقنية المعلومات وعلوم الحاسوب</h3><span class="cv-entry-type" data-cv="studentStatus">طالب جامعي</span></div>
             <p data-cv="educationDescription">دراسة أكاديمية في مجال تقنية المعلومات مع اهتمام بالبرمجة وتطوير الويب وقواعد البيانات.</p>
-          </article>
-          <article class="cv-entry" id="default-certificate-entry">
-            <div class="cv-entry-top"><h3 data-cv="certificateName">Level 9 — Networking Fundamentals</h3><span class="cv-entry-type" data-cv="completed">مكتمل</span></div>
-            <p data-cv="certificateDescription">دورة تناولت البروتوكولات وعناوين IP وكيفية انتقال البيانات، وآلية الطلب والاستجابة بين المتصفح والخادم.</p>
           </article>
           <div class="managed-certificate-list" data-managed-certificates hidden></div>
           <div class="cv-achievement"><span class="cv-achievement-mark">✦</span><div><strong data-cv="achievementTitle">الإنجاز الأكاديمي</strong><p data-cv="achievementText">تحقيق مراتب متقدمة على مستوى الدفعة الدراسية.</p></div></div>

@@ -1839,3 +1839,9 @@ section[id] { scroll-margin-top: calc(var(--header-height) + 12px); }
 
 /* Phase 1: visible source status for offline/failed database content. */
 .harbi-content-status {font-size:.875rem;padding:.75rem 1rem;margin:1rem auto;max-width:70rem;border:1px solid currentColor;border-radius:.35rem;}
+
+/* Technology strip: native horizontal scrolling and full catalog. */
+#skills .tech-list {display:flex;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:1rem;padding:1rem .25rem;scroll-snap-type:x proximity;scrollbar-width:thin;}
+#skills .tech-item {flex:0 0 130px;scroll-snap-align:start;}
+#skills.tech-full .tech-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));overflow:visible;}
+.tech-more {display:flex;justify-content:center;margin-top:1rem;}

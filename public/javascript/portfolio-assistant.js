@@ -11,6 +11,7 @@
   const conversation = [];
   let busy = false;
   let signedIn = false;
+  let authPending = null;
 
   const language = () => document.documentElement.lang === "en" ? "en" : "ar";
   const copy = {
@@ -35,7 +36,7 @@
   const puterReady = () => Boolean(window.puter?.ai?.chat && window.puter?.auth?.signIn);
 
   function renderAuthState() {
-    statusNode.textContent = signedIn ? t("signedIn") : t("ready");
+    statusNode.textContent = signedIn ? t("signedIn") : (language()==="ar" ? "سجّل الدخول إلى Puter لبدء المحادثة" : "Sign in to Puter to start chatting");
     authButton.hidden = signedIn;
   }
 
@@ -56,7 +57,8 @@
   }
 
   async function signInFromUserAction() {
-    if (signedIn) return true;
+    if (authPending) return authPending;
+    if (puterReady() && window.puter.auth.isSignedIn()) { signedIn=true; renderAuthState(); return true; }
     if (!puterReady()) {
       statusNode.textContent = t("loadError");
       return false;
@@ -64,6 +66,7 @@
 
     authButton.disabled = true;
     statusNode.textContent = t("signingIn");
+    authPending = (async () => {
     try {
       await window.puter.auth.signIn();
       signedIn = Boolean(window.puter.auth.isSignedIn());
@@ -71,11 +74,15 @@
       renderAuthState();
       return true;
     } catch (error) {
-      statusNode.textContent = t("authError");
+      signedIn=false;
+      const code=error?.code || error?.errorCode;
+      statusNode.textContent = code === "popup_blocked" ? (language()==="ar" ? "اسمح بالنوافذ المنبثقة لهذا الموقع ثم حاول مجددًا." : "Allow pop-ups for this site and retry.") : code === "unsupported_origin" ? (language()==="ar" ? "افتح الموقع عبر HTTP أو HTTPS مباشرة، وليس ملف HTML أو إطار معاينة." : "Open the site directly over HTTP or HTTPS.") : t("authError");
       return false;
     } finally {
       authButton.disabled = false;
     }
+    })();
+    try { return await authPending; } finally { authPending=null; }
   }
 
   function systemPrompt() {
@@ -101,6 +108,7 @@
     input.disabled = true;
     let pendingMessage;
     try {
+      signedIn = puterReady() && Boolean(window.puter.auth.isSignedIn());
       if (!signedIn) {
         const authenticated = await signInFromUserAction();
         if (!authenticated) return;
@@ -112,18 +120,32 @@
       const history = conversation.slice(-10);
       const pendingCopy = t("thinking");
       pendingMessage = addMessage("assistant", pendingCopy, { pending: true });
-      const response = await window.puter.ai.chat([
-        { role: "system", content: systemPrompt() },
-        ...history,
-        { role: "user", content: question }
-      ]);
-      const answer = extractText(response) || t("error");
+     const response = await window.puter.ai.chat(
+  [
+    { role: "system", content: systemPrompt() },
+    ...history,
+    { role: "user", content: question }
+  ],
+  false,
+  {
+    model: "gpt-5.4-nano",
+    stream: false
+  }
+);
+      const answer = extractText(response);
+      if (!answer) throw new Error("Empty assistant response");
       pendingMessage.remove();
       pendingMessage = null;
       conversation.push({ role: "user", content: question }, { role: "assistant", content: answer });
       addMessage("assistant", answer);
     } catch (error) {
+      console.error("PUTER AI ERROR:", error);
+      console.error("ERROR MESSAGE:", error?.message);
+      console.error("ERROR CODE:", error?.code);
       pendingMessage?.remove();
+      input.value = question;
+      signedIn = puterReady() && Boolean(window.puter.auth.isSignedIn());
+      renderAuthState();
       addMessage("assistant", t("error"));
       if (error?.code === "auth_window_closed" || error?.code === "popup_blocked") {
         statusNode.textContent = t("authError");

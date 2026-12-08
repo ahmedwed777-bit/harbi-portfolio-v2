@@ -8,6 +8,7 @@ const securityHeaders=[
 ];
 const nextConfig:NextConfig={poweredByHeader:false,outputFileTracingIncludes:{'/admin-preview.html':['./legacy/admin-preview.html']},async headers(){return [
  {source:'/:path*',headers:securityHeaders},
+ {source:'/html/index.html',headers:[{key:'Cross-Origin-Opener-Policy',value:'same-origin-allow-popups'}]},
  {source:'/admin/:path*',headers:[{key:'Cache-Control',value:'private, no-store'},{key:'X-Robots-Tag',value:'noindex, nofollow'}]},
  {source:'/admin-preview.html',headers:[{key:'Cache-Control',value:'private, no-store'},{key:'X-Robots-Tag',value:'noindex, nofollow'}]},
  {source:'/api/:path*',headers:[{key:'Cache-Control',value:'private, no-store'},{key:'X-Robots-Tag',value:'noindex, nofollow'}]},

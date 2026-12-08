@@ -78,28 +78,34 @@
   registerTab.addEventListener("click", () => setMode("register"));
   forgotButton.addEventListener("click", () => setMode("forgot"));
   backButton.addEventListener("click", () => setMode("login"));
+  let authBusy = false;
   form.addEventListener("submit", async event => {
     event.preventDefault();
-    if (!form.reportValidity()) return;
+    if (authBusy || !form.reportValidity()) return;
     if (mode === "register" && field("password").value !== field("confirmPassword").value) {
       showFeedback(strings().mismatch, "error");
       field("confirmPassword").focus();
       return;
     }
+    const action=mode; authBusy=true;
     const button=form.querySelector('[type="submit"]');button.disabled=true;
     const ar=document.documentElement.lang!=="en";
     try {
       const payload={email:field("email").value};
-      if(mode!=="forgot")payload.password=field("password").value;
-      if(mode==="register")payload.name=field("name").value;
-      const response=await fetch(`/api/auth/${mode}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-      if(!response.ok){showFeedback(response.status===503?(ar?"خدمة الحسابات غير متاحة أو لم يتم إعدادها.":"Account service unavailable or not configured."):response.status===429?(ar?"محاولات كثيرة، حاول لاحقًا.":"Too many requests."):(ar?"تعذرت العملية. تحقق من البيانات وحاول مرة أخرى.":"Request failed. Check your details and try again."),"error");return;}
+      if(action!=="forgot")payload.password=field("password").value;
+      if(action==="register")payload.name=field("name").value;
+      const response=await fetch(`/api/auth/${action}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
       const data=await response.json();
-      if(mode==="forgot"){showFeedback(ar?"إذا كان البريد مؤهلًا للاستعادة فسيصلك رابط الاستعادة.":"If eligible, you will receive a password reset link.","success");}
-      else if(data.authenticated){await loadSession();}
-      else{showFeedback(ar?"تحقق من بريدك لإكمال التسجيل.":"Check your email to finish registration.","success");}
+      if(!response.ok){
+        const errors={TOO_MANY_REQUESTS:["طلبات كثيرة. انتظر قبل إعادة المحاولة.","Too many requests. Wait before retrying."],ACCOUNT_EXISTS:["الحساب موجود بالفعل. سجّل الدخول.","Account already exists. Sign in."],EMAIL_NOT_CONFIRMED:["هذا الحساب غير مؤكد من التسجيل السابق. راجع مدير الموقع.","This older account is unconfirmed. Contact the administrator."],SIGNUP_SESSION_MISSING:["لم يتم إنشاء جلسة. يجب تعطيل Confirm email في Supabase أو التحقق من وجود الحساب مسبقًا.","No session created. Check Supabase Confirm email or an existing account."],INVALID_CREDENTIALS:["البريد أو كلمة المرور غير صحيحة.","Incorrect email or password."],INVALID_ORIGIN:["عنوان الموقع لا يطابق APP_ORIGIN في إعدادات الخادم.","Site origin does not match server APP_ORIGIN."],WEAK_PASSWORD:["كلمة المرور لا تستوفي شروط الأمان.","Password does not meet security requirements."]};
+        const message=errors[data.error] || (response.status===503?["خدمة الحسابات غير متاحة أو لم يتم إعدادها.","Account service unavailable or not configured."]:["تعذرت العملية. تحقق من البيانات.","Request failed. Check your details."]);
+        showFeedback(message[ar?0:1],"error");return;
+      }
+      if(action==="forgot"){showFeedback(ar?"إذا كان البريد مؤهلًا للاستعادة فسيصلك رابط الاستعادة.":"If eligible, you will receive a password reset link.","success");}
+      else if(data.authenticated){if(!await loadSession())showFeedback(ar?"تمت المصادقة لكن تعذر تحميل الجلسة. أعد تحميل الصفحة.":"Authenticated, but session could not load. Refresh the page.","error");}
+      else{showFeedback(ar?"لم يتم إنشاء جلسة دخول.":"No sign-in session created.","error");}
     } catch { showFeedback(ar?"تعذر الاتصال بالخادم.":"Could not connect to the server.","error"); }
-    finally{button.disabled=false;field("password").value="";field("confirmPassword").value="";}
+    finally{authBusy=false;button.disabled=false;field("password").value="";field("confirmPassword").value="";}
 
   });
   document.querySelectorAll("[data-password-toggle]").forEach(button => {
@@ -141,7 +147,7 @@
 
     if(user.admin){const a=document.createElement("a");a.href="/admin/dashboard";a.textContent=ar?"لوحة التحكم":"Admin dashboard";sessionPanel.append(a);}
   }
-  async function loadSession(){try{const r=await fetch("/api/auth/session",{cache:"no-store"});if(r.ok){const {user}=await r.json();const profile=await fetch("/api/profile",{cache:"no-store"});if(profile.ok){const {data}=await profile.json();user.name=data.display_name;}showSession(user);}else if(r.status!==401){showFeedback(document.documentElement.lang==="en"?"Account service unavailable.":"خدمة الحسابات غير متاحة.","error");}}catch{showFeedback(document.documentElement.lang==="en"?"Connection failed.":"تعذر الاتصال.","error");}}
+  async function loadSession(){try{const r=await fetch("/api/auth/session",{cache:"no-store"});if(r.ok){const {user}=await r.json();const profile=await fetch("/api/profile",{cache:"no-store"});if(profile.ok){const {data}=await profile.json();user.name=data.display_name;}showSession(user);return true;}else if(r.status!==401){showFeedback(document.documentElement.lang==="en"?"Account service unavailable.":"خدمة الحسابات غير متاحة.","error");}}catch{showFeedback(document.documentElement.lang==="en"?"Connection failed.":"تعذر الاتصال.","error");}}
   setMode("login");loadSession();
   const authResult=new URLSearchParams(location.search).get("auth");if(authResult==="failed")showFeedback(document.documentElement.lang==="en"?"Link expired or invalid.":"الرابط غير صالح أو منتهي.","error");
 })();

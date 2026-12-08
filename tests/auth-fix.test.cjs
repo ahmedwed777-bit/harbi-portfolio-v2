@@ -1,0 +1,4 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
+const read=p=>fs.readFileSync(p,'utf8');
+test('registration requires an actual Supabase session and no confirmation redirect',()=>{const s=read('app/api/auth/[action]/route.ts');assert.match(s,/signUp\(\{email,password,options:\{data:\{name\}\}\}\)/);assert.match(s,/if\(!data.session\|\|!data.user\)/);assert.match(s,/authenticated:true,confirmationRequired:false/);});
+test('account and assistant prevent duplicate submissions and report auth errors',()=>{const a=read('public/javascript/account.js'),p=read('public/javascript/portfolio-assistant.js');assert.match(a,/if \(authBusy \|\|/);assert.match(a,/EMAIL_NOT_CONFIRMED/);assert.match(p,/if \(authPending\)/);assert.match(p,/popup_blocked/);assert.match(read('next.config.ts'),/same-origin-allow-popups/);});

@@ -24,15 +24,17 @@ export async function POST(req:Request,{params}:{params:Promise<{action:string}>
   const {action}=await params;const input=await body(req);config();const db=await supabaseServer(true);
   if(action==='login'){
    const {email,password,admin}=login.parse(input);const {data,error}=await db.auth.signInWithPassword({email,password});
-   if(error||!data.user){if(error?.status===429)throw new HttpError(429,'TOO_MANY_REQUESTS');throw new HttpError(401,'INVALID_CREDENTIALS');}
+   if(error||!data.user||!data.session){if(error?.status===429)throw new HttpError(429,'TOO_MANY_REQUESTS');if(error?.code==='email_not_confirmed')throw new HttpError(403,'EMAIL_NOT_CONFIRMED');if(error&&error.status&&error.status>=500)throw new HttpError(503,'AUTH_UNAVAILABLE');throw new HttpError(401,'INVALID_CREDENTIALS');}
    if(admin){const {data:isAdmin,error:roleError}=await db.rpc('is_admin');if(roleError||isAdmin!==true){await db.auth.signOut({scope:'local'});throw new HttpError(roleError?503:403,roleError?'AUTHORIZATION_UNAVAILABLE':'ADMIN_REQUIRED');}}
    await db.rpc('record_login');
    return json({authenticated:true});
   }
   if(action==='register'){
-   const {email,password,name}=register.parse(input);const {data,error}=await db.auth.signUp({email,password,options:{data:{name},emailRedirectTo:callback('confirm')}});
-   if(error){if(error.status===429)throw new HttpError(429,'TOO_MANY_REQUESTS');throw new HttpError(400,'REGISTRATION_FAILED');}
-   return json({authenticated:!!data.session,confirmationRequired:!data.session},201);
+   const {email,password,name}=register.parse(input);const {data,error}=await db.auth.signUp({email,password,options:{data:{name}}});
+   if(error){if(error.status===429)throw new HttpError(429,'TOO_MANY_REQUESTS');if(error.code==='user_already_exists'||error.code==='email_exists')throw new HttpError(409,'ACCOUNT_EXISTS');if(error.code==='weak_password')throw new HttpError(400,'WEAK_PASSWORD');if(error.code==='signup_disabled'||(error.status&&error.status>=500))throw new HttpError(503,'AUTH_UNAVAILABLE');throw new HttpError(400,'REGISTRATION_FAILED');}
+   if(!data.session||!data.user)throw new HttpError(409,'SIGNUP_SESSION_MISSING');
+   await db.rpc('record_login');
+   return json({authenticated:true,confirmationRequired:false},201);
   }
   if(action==='forgot'){
    const {email}=recovery.parse(input);const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:callback('recovery')});

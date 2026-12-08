@@ -9,12 +9,13 @@ export default function AdminLogin() {
   const [busy, setBusy] = useState(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault(); setMessage(""); setBusy(true);
+    event.preventDefault(); if(busy)return; setMessage(""); setBusy(true);
     const data = new FormData(event.currentTarget);
     try {
       const response = await fetch("/api/auth/login", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:String(data.get("email")||""),password:String(data.get("password")||""),admin:true})});
       if (!response.ok) {
-        setMessage(response.status===403?"هذا الحساب غير مخول بإدارة الموقع.":response.status===503?"خدمة المصادقة غير متاحة أو لم يتم إعدادها.":response.status===429?"محاولات كثيرة. حاول لاحقًا.":"تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور.");
+        const result=await response.json();
+        setMessage(result.error==='EMAIL_NOT_CONFIRMED'?"هذا الحساب غير مؤكد. راجع إعدادات Supabase.":result.error==='INVALID_ORIGIN'?"عنوان الموقع لا يطابق APP_ORIGIN.":response.status===403?"هذا الحساب غير مخول بإدارة الموقع.":response.status===503?"خدمة المصادقة غير متاحة أو لم يتم إعدادها.":response.status===429?"محاولات كثيرة. حاول لاحقًا.":"تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور.");
         return;
       }
       router.replace("/admin/dashboard"); router.refresh();
